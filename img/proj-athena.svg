@@ -14,14 +14,10 @@
   <rect x="0.5" y="0.5" width="1199" height="147" rx="19.5" fill="none" stroke="#242733"/>
   <rect x="0.5" y="34" width="3" height="80" rx="1.5" fill="url(#staticAccent)"/>
 
-  <!-- Left Title & Description -->
   <text x="44" y="42" class="m" font-size="11" font-weight="700" letter-spacing="1.4" fill="#48F7C6">FEATURED SYSTEM<tspan fill="#6d7282" dx="10">//  MODEL CONTEXT PROTOCOL</tspan></text>
-
   <text x="44" y="80" class="m" font-size="17" fill="#7c8294">aaryanrwt / <tspan class="s" font-size="28" font-weight="800" letter-spacing="-0.8" fill="#f4f6fa">athena</tspan></text>
-
   <text x="44" y="114" class="s" font-size="16" fill="#b6bac8">Deterministic Git &amp; AST change intelligence engine built as a native Model Context Protocol server.</text>
 
-  <!-- Right Architecture Tags & Live Star Pill -->
   <rect x="786" y="56" width="118" height="34" rx="17" fill="#14161f" stroke="#262938"/>
   <circle cx="806" cy="73" r="4.2" fill="#3572A5"/>
   <text x="818" y="77.5" class="m" font-size="12.5" font-weight="600" fill="#d8dce8">Python</text>
