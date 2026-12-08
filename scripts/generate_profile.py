@@ -297,7 +297,7 @@ def render_athena_spotlight(stars: int) -> str:
   <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="19.5" fill="none" stroke="#242733"/>
   <rect x="0.5" y="34" width="3" height="80" rx="1.5" fill="url(#staticAccent)"/>
 
-  <text x="44" y="42" class="m" font-size="11" font-weight="700" letter-spacing="1.4" fill="#48F7C6">FEATURED SYSTEM<tspan fill="#6d7282" dx="10">//  MODEL CONTEXT PROTOCOL</tspan></text>
+  <text x="44" y="42" class="m" font-size="11" font-weight="700" letter-spacing="1.4" fill="#48F7C6">FEATURED SYSTEM<tspan fill="#6d7282" dx="10">·  MODEL CONTEXT PROTOCOL</tspan></text>
   <text x="44" y="80" class="m" font-size="17" fill="#7c8294">aaryanrwt / <tspan class="s" font-size="28" font-weight="800" letter-spacing="-0.8" fill="#f4f6fa">athena</tspan></text>
   <text x="44" y="114" class="s" font-size="16" fill="#b6bac8">Deterministic Git &amp; AST change intelligence engine built as a native Model Context Protocol server.</text>
 
@@ -498,9 +498,9 @@ def render_stack(sg: dict, icons: list[dict]) -> str:
     bsy = 340.0 / bh
 
     tiers = [
-        ("01  //  LANGUAGES & CORE ML", "#48F7C6", icons[0:12], 96),
-        ("02  //  VECTOR, AGENTS & RUNTIME", "#33E2F8", icons[12:24], 208),
-        ("03  //  FRONTIER LLMS & INFRA", "#65A6FF", icons[24:36], 320),
+        ("01  ·  LANGUAGES & CORE ML", "#48F7C6", icons[0:12], 96),
+        ("02  ·  VECTOR, AGENTS & RUNTIME", "#33E2F8", icons[12:24], 208),
+        ("03  ·  FRONTIER LLMS & INFRA", "#65A6FF", icons[24:36], 320),
     ]
 
     tier_headers: list[str] = []

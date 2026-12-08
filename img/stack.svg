@@ -136,13 +136,13 @@
   <text x="1152" y="54" class="m" font-size="13" fill="#7f7f8a" text-anchor="end">36 core tools</text>
 
   <circle cx="52" cy="91" r="3" fill="#48F7C6"/>
-  <text x="64" y="95" class="m" font-size="11" font-weight="700" letter-spacing="1.2" fill="#82889b">01  //  LANGUAGES &amp; CORE ML</text>
+  <text x="64" y="95" class="m" font-size="11" font-weight="700" letter-spacing="1.2" fill="#82889b">01  ·  LANGUAGES &amp; CORE ML</text>
   <line x1="48" y1="186" x2="1152" y2="186" stroke="#1b1d28"/>
   <circle cx="52" cy="203" r="3" fill="#33E2F8"/>
-  <text x="64" y="207" class="m" font-size="11" font-weight="700" letter-spacing="1.2" fill="#82889b">02  //  VECTOR, AGENTS &amp; RUNTIME</text>
+  <text x="64" y="207" class="m" font-size="11" font-weight="700" letter-spacing="1.2" fill="#82889b">02  ·  VECTOR, AGENTS &amp; RUNTIME</text>
   <line x1="48" y1="298" x2="1152" y2="298" stroke="#1b1d28"/>
   <circle cx="52" cy="315" r="3" fill="#65A6FF"/>
-  <text x="64" y="319" class="m" font-size="11" font-weight="700" letter-spacing="1.2" fill="#82889b">03  //  FRONTIER LLMS &amp; INFRA</text>
+  <text x="64" y="319" class="m" font-size="11" font-weight="700" letter-spacing="1.2" fill="#82889b">03  ·  FRONTIER LLMS &amp; INFRA</text>
 
   <!-- Base crisp Platinum-Ice silhouettes + moving 3D ShaderGradient wave shimmer -->
   <g mask="url(#stackIconsMask)">
