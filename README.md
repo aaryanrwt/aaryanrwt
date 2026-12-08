@@ -1,4 +1,4 @@
-<a href="https://github.com/aaryanrwt"><img src="img/hero.svg" width="100%" alt="Hi, I'm Aaryan. CS undergrad specializing in AI & ML. I build Python libraries, agent runtimes, and developer tools." /></a>
+<a href="https://github.com/aaryanrwt"><img src="img/hero.svg" width="100%" alt="Hi, I'm Aaryan. I work for my girlfriend." /></a>
 
 <p align="center">
   <a href="https://github.com/aaryanrwt"><img src="img/btn-github.svg" height="40" alt="@aaryanrwt" /></a>&nbsp;
@@ -7,7 +7,7 @@
   <a href="mailto:aaryan28rwt@gmail.com"><img src="img/btn-email.svg" height="40" alt="Email Aaryan" /></a>
 </p>
 
-<img src="img/stats.svg" width="100%" alt="On GitHub — contributions in the last year, most productive month, and single-day record" />
+<img src="img/stats.svg" width="100%" alt="On GitHub — contributions in the last year, most productive month and single-day record" />
 
 <p align="center">
   <a href="https://github.com/aaryanrwt"><img src="img/card-followers.svg" width="49%" alt="GitHub followers" /></a>
@@ -15,12 +15,10 @@
 </p>
 
 <p align="center">
-  <a href="mailto:aaryan28rwt@gmail.com"><b>Want to talk AI, Python, or weird developer tools? Reach out by email →</b></a>
+  <a href="mailto:aaryan28rwt@gmail.com"><b>Want to talk AI, Python or developer tools? Reach out by email →</b></a>
 </p>
 
 <img src="img/heatmap.svg" width="100%" alt="Contributions per day over the last 6 months" />
-
-<img src="img/terminal.svg" width="100%" alt="Terminal summary: whoami, origin story, featured repositories, and current focus" />
 
 <br />
 
@@ -30,6 +28,7 @@
 
 <p align="center">
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" width="36" height="36" alt="Python" title="Python" />&nbsp;&nbsp;
+  <img src="https://cdn.simpleicons.org/rust/F74C00" width="36" height="36" alt="Rust" title="Rust" />&nbsp;&nbsp;
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original.svg" width="36" height="36" alt="Go" title="Go" />&nbsp;&nbsp;
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg" width="36" height="36" alt="C" title="C" />&nbsp;&nbsp;
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/r/r-original.svg" width="36" height="36" alt="R" title="R" />&nbsp;&nbsp;
