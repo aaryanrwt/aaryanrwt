@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 46" width="190" height="46" role="img" aria-label="Email">
-  <style>
-    .s { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
-    .m { font-family: 'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace; }
-</style>
-  <rect x="1" y="1" width="188" height="44" rx="12" fill="#15151b" stroke="#2c2c36"/>
-  <text x="95.0" y="29" class="m" font-size="16" font-weight="700" fill="#f1f1ec" text-anchor="middle">Email<tspan font-weight="400" fill="#9d9da8" font-size="13.5" dx="10">say hi →</tspan></text>
-</svg>

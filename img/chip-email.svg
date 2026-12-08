@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 268 38" width="268" height="38" role="img" aria-label="Email aaryan28rwt@gmail.com">
+  <style>
+    .s { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .m { font-family: 'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace; }
+</style>
+  <rect x="0.75" y="0.75" width="266.5" height="36.5" rx="18.25" fill="#111218" stroke="#262936"/>
+  <circle cx="20" cy="19" r="3.5" fill="#65A6FF"/>
+  <text x="33" y="23.5" class="m" font-size="13" font-weight="700" fill="#f0f2f8">Email<tspan font-weight="400" fill="#8b90a0" dx="8">aaryan28rwt@gmail.com</tspan><tspan fill="#48F7C6" dx="8">↗</tspan></text>
+</svg>

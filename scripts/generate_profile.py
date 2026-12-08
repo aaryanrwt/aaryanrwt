@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
 """
-Generate Aaryan Rawat's Bento GitHub profile SVGs.
-- Moving 3D WebGL ShaderGradient (from https://github.com/ruucm/shadergradient)
-  powers the large GitHub contribution showcase card and 6-month daily heatmap.
-- Crisp static matching Mint-Cyan vector accents style the hero badges, buttons
-  and progress bars for razor-sharp typography and visual cohesion.
+Generate Aaryan Rawat's original Split-Hero Telemetry Console, Selected Systems
+Bento Grid and 6-Month Moving 3D ShaderGradient Contribution Heatmap.
 """
 
 from __future__ import annotations
@@ -34,84 +31,79 @@ STATIC_GRAD_DEF = """    <linearGradient id="staticAccent" x1="0%" y1="0%" x2="1
       <stop offset="100%" stop-color="#65A6FF"/>
     </linearGradient>"""
 
+FEATURED_PROJECTS = [
+    {
+        "slug": "athena",
+        "name": "athena",
+        "default_stars": 30,
+        "lang": "Python",
+        "lang_color": "#3572A5",
+        "tag": "AST & MCP Engine",
+        "line1": "Deterministic Git & AST change intelligence engine",
+        "line2": "built as a native Model Context Protocol server.",
+    },
+    {
+        "slug": "veyra",
+        "name": "Veyra",
+        "default_stars": 4,
+        "lang": "TypeScript",
+        "lang_color": "#3178C6",
+        "tag": "Agent Runtime",
+        "line1": "Open-source orchestration runtime coordinating",
+        "line2": "autonomous AI coding agents across workspaces.",
+    },
+    {
+        "slug": "kyrex",
+        "name": "kyrex",
+        "default_stars": 4,
+        "lang": "Python",
+        "lang_color": "#48F7C6",
+        "tag": "Environment OS",
+        "line1": "Unified operating layer for Python dependencies,",
+        "line2": "reproducible lockfiles and isolated environments.",
+    },
+    {
+        "slug": "rivox",
+        "name": "Rivox",
+        "default_stars": 3,
+        "lang": "Rust",
+        "lang_color": "#F74C00",
+        "tag": "Polyglot Builds",
+        "line1": "Universal build coordination engine unifying",
+        "line2": "Python (uv), Rust (cargo) and polyglot workspaces.",
+    },
+]
+
 
 def load_sg_assets() -> dict:
     return json.loads(ASSETS_JSON.read_text(encoding="utf-8"))
 
 
-def static_defs(extra_defs: str = "") -> str:
-    return f"""  <defs>
-    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.15" fill="#1e1e26"/>
-    </pattern>
-{STATIC_GRAD_DEF}
-{extra_defs}  </defs>"""
-
-
-def animated_style(sg: dict, include_board: bool = False) -> str:
-    card_strip_h = sg["card"]["strip_h"]
+def animated_style(sg: dict, include_card: bool = True, include_board: bool = False) -> str:
     frames = sg["frames"]
-    board_css = ""
+    css = FONT_CSS
+    if include_card:
+        card_strip_h = sg["card"]["strip_h"]
+        css += (
+            f"    @keyframes sgCard {{ from {{ transform: translateY(0); }} to {{ transform: translateY(-{card_strip_h}px); }} }}\n"
+            f"    .sg-card {{ animation: sgCard 3.0s steps({frames}) infinite; }}\n"
+        )
     if include_board:
         board_strip_h = sg["board"]["strip_h"]
-        board_css = (
-            f"\n    @keyframes sgBoard {{ from {{ transform: translateY(0); }} to {{ transform: translateY(-{board_strip_h}px); }} }}"
-            f"\n    .sg-board {{ animation: sgBoard 3.2s steps({frames}) infinite; }}"
+        css += (
+            f"    @keyframes sgBoard {{ from {{ transform: translateY(0); }} to {{ transform: translateY(-{board_strip_h}px); }} }}\n"
+            f"    .sg-board {{ animation: sgBoard 3.2s steps({frames}) infinite; }}\n"
         )
-    return (
-        FONT_CSS
-        + f"    @keyframes sgCard {{ from {{ transform: translateY(0); }} to {{ transform: translateY(-{card_strip_h}px); }} }}\n"
-        + f"    .sg-card {{ animation: sgCard 3.0s steps({frames}) infinite; }}{board_css}\n  "
+    css += (
+        "    @keyframes pulse { 0%, 100% { opacity: 0.95; } 50% { opacity: 0.30; } }\n"
+        "    .pulse { animation: pulse 2.4s ease-in-out infinite; }\n  "
     )
-
-
-def animated_defs(sg: dict, extra_defs: str = "", include_board: bool = False) -> str:
-    cw, csh = sg["card"]["w"], sg["card"]["strip_h"]
-    cb64 = sg["card"]["webp_b64"]
-    board_def = ""
-    if include_board:
-        bw, bsh = sg["board"]["w"], sg["board"]["strip_h"]
-        bb64 = sg["board"]["webp_b64"]
-        board_def = (
-            f'\n    <image id="sgBoardImg" width="{bw}" height="{bsh}" '
-            f'preserveAspectRatio="none" href="data:image/webp;base64,{bb64}"/>'
-        )
-    return f"""  <defs>
-    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.15" fill="#1e1e26"/>
-    </pattern>
-{STATIC_GRAD_DEF}
-    <image id="sgCardImg" width="{cw}" height="{csh}" preserveAspectRatio="none" href="data:image/webp;base64,{cb64}"/>{board_def}
-{extra_defs}  </defs>"""
-
-
-def sg_card_fill(sg: dict, clip_id: str, x: float, y: float, w: float, h: float) -> str:
-    cw, ch = sg["card"]["w"], sg["card"]["h"]
-    sx = w / cw
-    sy = h / ch
-    return (
-        f'  <g clip-path="url(#{clip_id})">\n'
-        f'    <g transform="translate({x:.2f},{y:.2f}) scale({sx:.6f},{sy:.6f})">\n'
-        f'      <use href="#sgCardImg" class="sg-card"/>\n'
-        f'    </g>\n'
-        f'  </g>'
-    )
-
-
-def card_backdrop(w: int, h: int, rx: int = 22) -> str:
-    glow_w = max(120, w - 160)
-    gx = (w - glow_w) // 2
-    return (
-        f'  <rect width="{w}" height="{h}" rx="{rx}" fill="#0e0e12"/>\n'
-        f'  <rect width="{w}" height="{h}" rx="{rx}" fill="url(#dots)"/>\n'
-        f'  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="{rx - 0.5}" fill="none" stroke="#26262f"/>\n'
-        f'  <rect x="{gx}" y="0.5" width="{glow_w}" height="1.5" rx="1" fill="url(#staticAccent)" opacity="0.72"/>'
-    )
+    return css
 
 
 def http_get(url: str, token: str | None = None) -> str:
     headers = {
-        "User-Agent": "aaryanrwt-profile-generator/1.0",
+        "User-Agent": "aaryanrwt-profile-generator/2.0",
         "Accept": "application/vnd.github+json, text/html",
     }
     if token:
@@ -146,7 +138,7 @@ def fetch_graphql_contributions(username: str, token: str) -> tuple[int, list[tu
         headers={
             "Authorization": f"Bearer {token}",
             "Content-Type": "application/json",
-            "User-Agent": "aaryanrwt-profile-generator/1.0",
+            "User-Agent": "aaryanrwt-profile-generator/2.0",
         },
         method="POST",
     )
@@ -188,15 +180,8 @@ def fetch_github_data() -> dict:
 
     followers = int(user_json.get("followers", 0))
     public_repos = int(user_json.get("public_repos", len(repos_json)))
-    own_repos = [r for r in repos_json if not r.get("fork")]
     total_stars = sum(int(r.get("stargazers_count", 0)) for r in repos_json)
-
-    top_repo_name = "athena"
-    top_repo_stars = 30
-    if own_repos:
-        best_repo = max(own_repos, key=lambda r: int(r.get("stargazers_count", 0)))
-        top_repo_name = best_repo["name"]
-        top_repo_stars = int(best_repo.get("stargazers_count", 0))
+    repo_stars_map = {r["name"].lower(): int(r.get("stargazers_count", 0)) for r in repos_json}
 
     gql = fetch_graphql_contributions(USERNAME, token) if token else None
     if gql:
@@ -210,11 +195,11 @@ def fetch_github_data() -> dict:
 
     best_month_ym, best_month_cnt = max(by_month.items(), key=lambda kv: kv[1]) if by_month else ("2026-11", 0)
     bm_dt = dt.date.fromisoformat(f"{best_month_ym}-01")
-    best_month_label = bm_dt.strftime("%B %Y")
+    best_month_short = bm_dt.strftime("%b %Y")
 
     best_day_str, best_day_cnt = max(days, key=lambda x: x[1]) if days else ("2026-08-18", 0)
     bd_dt = dt.date.fromisoformat(best_day_str)
-    best_day_label = f"{bd_dt.day} {bd_dt.strftime('%b %Y')}"
+    best_day_short = f"{bd_dt.day} {bd_dt.strftime('%b')}"
 
     today_dt = dt.date.fromisoformat(days[-1][0]) if days else dt.date.today()
     updated_label = f"{today_dt.day} {today_dt.strftime('%b %Y')}"
@@ -223,166 +208,154 @@ def fetch_github_data() -> dict:
         "followers": followers,
         "public_repos": public_repos,
         "total_stars": total_stars,
-        "top_repo_name": top_repo_name,
-        "top_repo_stars": top_repo_stars,
+        "repo_stars_map": repo_stars_map,
         "total_year": total_year,
         "best_month_cnt": best_month_cnt,
-        "best_month_label": best_month_label,
+        "best_month_short": best_month_short,
         "best_day_cnt": best_day_cnt,
-        "best_day_label": best_day_label,
+        "best_day_short": best_day_short,
         "days": days,
         "today_dt": today_dt,
         "updated_label": updated_label,
     }
 
 
-def render_hero(data: dict) -> str:
-    repos_cnt = data["public_repos"]
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Hi, I'm Aaryan. I work for my girlfriend.">
-  <style>{FONT_CSS}</style>
-{static_defs()}
-{card_backdrop(1200, 300)}
+def render_split_hero(data: dict, sg: dict) -> str:
+    """
+    Original Asymmetric Split-Stage Architectural Header + Live Moving 3D ShaderGradient
+    Telemetry Console (completely distinct from iberezh's shield/boxed-name/3-card layout).
+    """
+    cw, ch, csh = sg["card"]["w"], sg["card"]["h"], sg["card"]["strip_h"]
+    cb64 = sg["card"]["webp_b64"]
+    win_x, win_y, win_w, win_h = 744, 46, 408, 136
+    sx = win_w / cw
+    sy = win_h / ch
 
-  <!-- Geometric AR Heraldic Monogram Shield -->
-  <g transform="translate(52, 56)">
-    <path d="M16 12 H116 V108 C116 142 92 164 66 178 C40 164 16 142 16 108 Z" fill="#131319" stroke="#f1f1ec" stroke-width="7" stroke-linejoin="round"/>
-    <rect x="30" y="25" width="72" height="7.5" rx="3.5" fill="url(#staticAccent)"/>
-    <path fill-rule="evenodd" d="M31 134 L45 44 H61 L65 134 H54 L53 105 H44 L41 134 Z M45.5 93 H52.5 L50 58 Z" fill="#f1f1ec"/>
-    <path fill-rule="evenodd" d="M71 44 H91 C100 44 105 49 105 59 V76 C105 85 100 90 93 92 L105 134 H93 L82 94 H81 V134 H71 Z M81 55 V82 H89 C92 82 94 80 94 75 V60 C94 56 92 55 89 55 Z" fill="#f1f1ec"/>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 332" width="1200" height="332" role="img" aria-label="Aaryan Rawat. I work for my girlfriend.">
+  <style>{animated_style(sg, include_card=True, include_board=False)}</style>
+  <defs>
+    <pattern id="archGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#161821" stroke-width="1"/>
+    </pattern>
+{STATIC_GRAD_DEF}
+    <image id="sgCardImg" width="{cw}" height="{csh}" preserveAspectRatio="none" href="data:image/webp;base64,{cb64}"/>
+    <clipPath id="cpLiveWin">
+      <rect x="{win_x}" y="{win_y}" width="{win_w}" height="{win_h}" rx="12"/>
+    </clipPath>
+  </defs>
+
+  <!-- Architectural Obsidian Split Canvas -->
+  <rect width="1200" height="332" rx="22" fill="#0d0e13"/>
+  <rect width="1200" height="332" rx="22" fill="url(#archGrid)"/>
+  <rect x="0.5" y="0.5" width="1199" height="331" rx="21.5" fill="none" stroke="#252733"/>
+
+  <!-- Left Editorial Identity Stage -->
+  <circle cx="58" cy="56" r="8" fill="#48F7C6" opacity="0.18" class="pulse"/>
+  <circle cx="58" cy="56" r="3.8" fill="#48F7C6"/>
+  <text x="75" y="60" class="m" font-size="12.5" font-weight="600" letter-spacing="1.6" fill="#8b90a0">AARYAN RAWAT  //  AI &amp; SYSTEMS</text>
+
+  <text x="52" y="138" class="s" font-size="66" font-weight="800" letter-spacing="-2.4" fill="#f4f6fa">Aaryan Rawat<tspan fill="url(#staticAccent)">.</tspan></text>
+
+  <!-- Signature Deadpan Quote with Mint-Cyan Accent Bar -->
+  <rect x="54" y="166" width="3.5" height="32" rx="1.75" fill="url(#staticAccent)"/>
+  <text x="72" y="191" class="s" font-size="25" font-weight="600" letter-spacing="-0.3" fill="#e2e5ef">I work for my girlfriend.</text>
+
+  <!-- Architectural Metadata Spec Strip -->
+  <line x1="52" y1="236" x2="692" y2="236" stroke="#222430"/>
+
+  <text x="52" y="261" class="m" font-size="11" font-weight="600" letter-spacing="1.1" fill="#6d7282">CORE LANGUAGES</text>
+  <text x="52" y="285" class="m" font-size="14" font-weight="700" fill="#e4e7f0">Python · Rust · Go</text>
+
+  <line x1="264" y1="248" x2="264" y2="292" stroke="#222430"/>
+  <text x="284" y="261" class="m" font-size="11" font-weight="600" letter-spacing="1.1" fill="#6d7282">SPECIALIZATION</text>
+  <text x="284" y="285" class="m" font-size="14" font-weight="700" fill="#e4e7f0">AI Agents &amp; ML Infra</text>
+
+  <line x1="514" y1="248" x2="514" y2="292" stroke="#222430"/>
+  <text x="534" y="261" class="m" font-size="11" font-weight="600" letter-spacing="1.1" fill="#6d7282">OPEN SOURCE</text>
+  <text x="534" y="285" class="m" font-size="14" font-weight="700" fill="#48F7C6">{data['public_repos']} Public Repos</text>
+
+  <!-- Vertical Split Divider -->
+  <line x1="716" y1="34" x2="716" y2="298" stroke="#1f212c"/>
+
+  <!-- Right Integrated Telemetry Console -->
+  <rect x="732" y="34" width="432" height="264" rx="16" fill="#12131a" stroke="#252836"/>
+
+  <!-- Live Moving 3D ShaderGradient Telemetry Window -->
+  <g clip-path="url(#cpLiveWin)">
+    <g transform="translate({win_x},{win_y}) scale({sx:.6f},{sy:.6f})">
+      <use href="#sgCardImg" class="sg-card"/>
+    </g>
   </g>
+  <text x="1134" y="68" class="m" font-size="11" font-weight="700" letter-spacing="0.8" fill="#0d2830" text-anchor="end">SYNCED · {html.escape(data['updated_label'].upper())}</text>
+  <text x="766" y="130" class="s" font-size="58" font-weight="800" letter-spacing="-2.2" fill="#071015">{data['total_year']:,}</text>
+  <text x="768" y="158" class="m" font-size="13.5" font-weight="700" fill="#0d262e">contributions in the last year</text>
 
-  <!-- Top-right tilted crisp static accent sticker -->
-  <g transform="translate(1062, 62) rotate(-3.5)">
-    <rect x="-86" y="-22" width="172" height="44" rx="11" fill="url(#staticAccent)"/>
-    <text x="0" y="6" class="m" font-size="16" font-weight="800" fill="#071015" text-anchor="middle">@aaryanrwt</text>
-  </g>
+  <!-- Compact 3-Column Telemetry Readout -->
+  <rect x="744" y="194" width="128" height="92" rx="11" fill="#0d0e14" stroke="#222430"/>
+  <text x="760" y="232" class="s" font-size="28" font-weight="800" letter-spacing="-1" fill="#f4f6fa">{data['best_month_cnt']:,}</text>
+  <text x="760" y="254" class="m" font-size="11.5" fill="#858a99">peak month</text>
+  <text x="760" y="272" class="m" font-size="11.5" font-weight="600" fill="#c5c9d6">{html.escape(data['best_month_short'])}</text>
 
-  <!-- Headline with crisp static vector accent pill -->
-  <text x="206" y="118" class="s" font-size="66" font-weight="800" letter-spacing="-2.2" fill="#f1f1ec">Hi, I'm</text>
-  <rect x="434" y="58" width="252" height="78" rx="14" fill="url(#staticAccent)"/>
-  <text x="560" y="118" class="s" font-size="64" font-weight="800" letter-spacing="-2.2" fill="#071015" text-anchor="middle">Aaryan</text>
+  <rect x="884" y="194" width="128" height="92" rx="11" fill="#0d0e14" stroke="#222430"/>
+  <text x="900" y="232" class="s" font-size="28" font-weight="800" letter-spacing="-1" fill="#f4f6fa">{data['best_day_cnt']:,}</text>
+  <text x="900" y="254" class="m" font-size="11.5" fill="#858a99">day record</text>
+  <text x="900" y="272" class="m" font-size="11.5" font-weight="600" fill="#c5c9d6">{html.escape(data['best_day_short'])}</text>
 
-  <!-- Punchy bio -->
-  <text x="208" y="177" class="s" font-size="24" font-weight="500" fill="#c7c9d3">I work for my girlfriend.</text>
-
-  <!-- Role & stack pills -->
-  <g>
-    <rect x="208" y="214" width="186" height="36" rx="18" fill="#15151b" stroke="url(#staticAccent)" stroke-width="1.5"/>
-    <text x="301" y="237" class="m" font-size="13.5" font-weight="600" fill="#f1f1ec" text-anchor="middle">AI &amp; ML engineer</text>
-
-    <rect x="408" y="214" width="204" height="36" rx="18" fill="#15151b" stroke="#2c2c36"/>
-    <text x="510" y="237" class="m" font-size="13.5" fill="#d4d4dc" text-anchor="middle">Python · Rust · Go</text>
-
-    <rect x="626" y="214" width="178" height="36" rx="18" fill="#15151b" stroke="#2c2c36"/>
-    <text x="715" y="237" class="m" font-size="13.5" fill="#9d9da8" text-anchor="middle">{repos_cnt} public repos</text>
-  </g>
+  <rect x="1024" y="194" width="128" height="92" rx="11" fill="#0d0e14" stroke="#222430"/>
+  <text x="1040" y="232" class="s" font-size="28" font-weight="800" letter-spacing="-1" fill="url(#staticAccent)">{data['total_stars']} ★</text>
+  <text x="1040" y="254" class="m" font-size="11.5" fill="#858a99">earned stars</text>
+  <text x="1040" y="272" class="m" font-size="11.5" font-weight="600" fill="#c5c9d6">{data['followers']} followers</text>
 </svg>
 """
 
 
-def render_button(width: int, primary: bool, label_bold: str, label_muted: str = "") -> str:
-    if primary:
-        return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 46" width="{width}" height="46" role="img" aria-label="{html.escape(label_bold)}">
+def render_contact_chip(width: int, label: str, detail: str, accent_dot: str) -> str:
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 38" width="{width}" height="38" role="img" aria-label="{html.escape(label)} {html.escape(detail)}">
+  <style>{FONT_CSS}</style>
+  <rect x="0.75" y="0.75" width="{width - 1.5}" height="36.5" rx="18.25" fill="#111218" stroke="#262936"/>
+  <circle cx="20" cy="19" r="3.5" fill="{accent_dot}"/>
+  <text x="33" y="23.5" class="m" font-size="13" font-weight="700" fill="#f0f2f8">{html.escape(label)}<tspan font-weight="400" fill="#8b90a0" dx="8">{html.escape(detail)}</tspan><tspan fill="#48F7C6" dx="8">↗</tspan></text>
+</svg>
+"""
+
+
+def render_project_card(proj: dict, stars: int) -> str:
+    w, h = 588, 174
+    name = html.escape(proj["name"])
+    tag = html.escape(proj["tag"])
+    l1 = html.escape(proj["line1"])
+    l2 = html.escape(proj["line2"])
+    lang = html.escape(proj["lang"])
+    lcol = proj["lang_color"]
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{name}: {l1} {l2}">
   <style>{FONT_CSS}</style>
   <defs>
 {STATIC_GRAD_DEF}
   </defs>
-  <rect x="1" y="1" width="{width - 2}" height="44" rx="12" fill="url(#staticAccent)"/>
-  <text x="{width / 2:.1f}" y="29" class="m" font-size="16" font-weight="800" fill="#071015" text-anchor="middle">{html.escape(label_bold)}</text>
-</svg>
-"""
-    bg = f'  <rect x="1" y="1" width="{width - 2}" height="44" rx="12" fill="#15151b" stroke="#2c2c36"/>'
-    if label_muted:
-        txt = (
-            f'  <text x="{width / 2:.1f}" y="29" class="m" font-size="16" font-weight="700" fill="#f1f1ec" text-anchor="middle">'
-            f'{html.escape(label_bold)}<tspan font-weight="400" fill="#9d9da8" font-size="13.5" dx="10">{html.escape(label_muted)}</tspan></text>'
-        )
-    else:
-        txt = f'  <text x="{width / 2:.1f}" y="29" class="m" font-size="16" font-weight="700" fill="#f1f1ec" text-anchor="middle">{html.escape(label_bold)}</text>'
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 46" width="{width}" height="46" role="img" aria-label="{html.escape(label_bold)}">
-  <style>{FONT_CSS}</style>
-{bg}
-{txt}
-</svg>
-"""
+  <rect width="{w}" height="{h}" rx="18" fill="#0e0f14"/>
+  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="17.5" fill="none" stroke="#242733"/>
+  <rect x="28" y="0.5" width="96" height="1.5" rx="0.75" fill="{lcol}" opacity="0.85"/>
 
+  <!-- Repo Title + Star Pill -->
+  <text x="28" y="42" class="m" font-size="14" fill="#777c8c">aaryanrwt / <tspan class="s" font-size="21" font-weight="800" letter-spacing="-0.5" fill="#f4f6fa">{name}</tspan></text>
 
-def render_stats(data: dict, sg: dict) -> str:
-    clips = '    <clipPath id="cpStat1"><rect x="48" y="108" width="352" height="168" rx="16"/></clipPath>\n'
-    stat1_sg = sg_card_fill(sg, "cpStat1", 48, 108, 352, 168)
+  <rect x="468" y="20" width="92" height="28" rx="14" fill="#151720" stroke="#282b3a"/>
+  <text x="514" y="38.5" class="m" font-size="12.5" font-weight="700" fill="#e6e9f2" text-anchor="middle"><tspan fill="#48F7C6">★</tspan> {stars}  <tspan fill="#777c8c">↗</tspan></text>
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 316" width="1200" height="316" role="img" aria-label="On GitHub: {data['total_year']:,} contributions in the last year.">
-  <style>{animated_style(sg)}</style>
-{animated_defs(sg, clips)}
-{card_backdrop(1200, 316)}
+  <!-- Crisp Engineering Description -->
+  <text x="28" y="78" class="s" font-size="15.5" fill="#b6bac8">{l1}</text>
+  <text x="28" y="101" class="s" font-size="15.5" fill="#b6bac8">{l2}</text>
 
-  <text x="48" y="72" class="s" font-size="34" font-weight="800" letter-spacing="-1" fill="#f1f1ec">On GitHub</text>
-  <text x="1152" y="70" class="m" font-size="14" fill="#7f7f8a" text-anchor="end">redrawn every night · {html.escape(data['updated_label'])}</text>
-
-  <!-- Tile 1: Moving 3D ShaderGradient Showcase Card -->
-  <g>
-{stat1_sg}
-    <text x="72" y="182" class="s" font-size="64" font-weight="800" letter-spacing="-2.2" fill="#071015">{data['total_year']:,}</text>
-    <text x="72" y="220" class="m" font-size="14" font-weight="700" fill="#0f252c">contributions in</text>
-    <text x="72" y="242" class="m" font-size="14" font-weight="700" fill="#0f252c">the last year</text>
-  </g>
-
-  <!-- Tile 2: Best Month -->
-  <g>
-    <rect x="424" y="108" width="352" height="168" rx="16" fill="#15151b" stroke="#26262f"/>
-    <text x="448" y="182" class="s" font-size="64" font-weight="800" letter-spacing="-2.2" fill="#f1f1ec">{data['best_month_cnt']:,}</text>
-    <text x="448" y="220" class="m" font-size="14" fill="#9d9da8">my most productive month</text>
-    <text x="448" y="242" class="m" font-size="14" fill="#d4d4dc">{html.escape(data['best_month_label'])}</text>
-  </g>
-
-  <!-- Tile 3: Single-Day Record -->
-  <g>
-    <rect x="800" y="108" width="352" height="168" rx="16" fill="#15151b" stroke="#26262f"/>
-    <text x="824" y="182" class="s" font-size="64" font-weight="800" letter-spacing="-2.2" fill="#f1f1ec">{data['best_day_cnt']:,}</text>
-    <text x="824" y="220" class="m" font-size="14" fill="#9d9da8">my record for a single day</text>
-    <text x="824" y="242" class="m" font-size="14" fill="#d4d4dc">{html.escape(data['best_day_label'])}</text>
-  </g>
-</svg>
-"""
-
-
-def render_mini_card(
-    eyebrow: str,
-    cta_text: str,
-    big_num: int,
-    unit_text: str,
-    goal: int,
-    footer_text: str,
-) -> str:
-    w, h = 588, 230
-    track_w = 492
-    ratio = min(1.0, max(0.04, big_num / max(1, goal)))
-    fill_w = round(track_w * ratio, 1)
-    num_str = f"{big_num:,}"
-    unit_dx = 48 + len(num_str) * 38 + 14
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{html.escape(eyebrow)}: {num_str} {html.escape(unit_text)}">
-  <style>{FONT_CSS}</style>
-{static_defs()}
-{card_backdrop(w, h)}
-
-  <text x="48" y="58" class="m" font-size="13.5" font-weight="600" letter-spacing="0.6" fill="#9d9da8">{html.escape(eyebrow)}</text>
-
-  <rect x="426" y="34" width="114" height="34" rx="10" fill="url(#staticAccent)"/>
-  <text x="483" y="56" class="m" font-size="13.5" font-weight="800" fill="#071015" text-anchor="middle">{html.escape(cta_text)}</text>
-
-  <text x="48" y="130" class="s" font-size="62" font-weight="800" letter-spacing="-2" fill="#f1f1ec">{num_str}</text>
-  <text x="{unit_dx}" y="130" class="m" font-size="18" fill="#9d9da8">{html.escape(unit_text)}</text>
-
-  <rect x="48" y="158" width="{track_w}" height="8" rx="4" fill="#1c1c24"/>
-  <rect x="48" y="158" width="{fill_w}" height="8" rx="4" fill="url(#staticAccent)"/>
-
-  <text x="48" y="192" class="m" font-size="13" fill="#7f7f8a">{html.escape(footer_text)}</text>
+  <!-- Bottom Language & Domain Tag Bar -->
+  <circle cx="34" cy="140" r="4.5" fill="{lcol}"/>
+  <text x="47" y="144.5" class="m" font-size="12.5" font-weight="600" fill="#d8dce8">{lang}<tspan font-weight="400" fill="#7c8192" dx="10">·  {tag}</tspan></text>
 </svg>
 """
 
 
 def render_heatmap(data: dict, sg: dict) -> str:
+    """Preserved 6-month numbered contribution heatmap with moving 3D ShaderGradient."""
     today: dt.date = data["today_dt"]
     day_map = {dt.date.fromisoformat(d): c for d, c in data["days"]}
 
@@ -486,20 +459,13 @@ def render_heatmap(data: dict, sg: dict) -> str:
                 f'      <rect x="{lx:.1f}" y="442" width="15" height="15" rx="3.5" fill="#ffffff" fill-opacity="{op}"/>'
             )
 
-    mask_def = (
-        '    <mask id="heatMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="490">\n'
-        + "\n".join(mask_rects)
-        + "\n    </mask>\n"
-        + '    <mask id="legMask" maskUnits="userSpaceOnUse" x="990" y="435" width="130" height="30">\n'
-        + "\n".join(leg_mask)
-        + "\n    </mask>\n"
-    )
+    cw, ch, csh = sg["card"]["w"], sg["card"]["h"], sg["card"]["strip_h"]
+    cb64 = sg["card"]["webp_b64"]
+    bw, bh, bsh = sg["board"]["w"], sg["board"]["h"], sg["board"]["strip_h"]
+    bb64 = sg["board"]["webp_b64"]
 
-    bw, bh = sg["board"]["w"], sg["board"]["h"]
     bsx = 1110.0 / bw
     bsy = 290.0 / bh
-
-    cw, ch = sg["card"]["w"], sg["card"]["h"]
     lsx = 110.0 / cw
     lsy = 24.0 / ch
 
@@ -507,18 +473,36 @@ def render_heatmap(data: dict, sg: dict) -> str:
     base_block = "\n".join(base_rects)
     texts_block = "\n".join(count_texts)
     leg_base_block = "\n".join(leg_base)
+    mask_rects_block = "\n".join(mask_rects)
+    leg_mask_block = "\n".join(leg_mask)
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 490" width="1200" height="490" role="img" aria-label="{six_month_total:,} contributions in the last 6 months shown per day.">
-  <style>{animated_style(sg, include_board=True)}</style>
-{animated_defs(sg, mask_def, include_board=True)}
-{card_backdrop(1200, 490)}
+  <style>{animated_style(sg, include_card=True, include_board=True)}</style>
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.15" fill="#1e1e26"/>
+    </pattern>
+{STATIC_GRAD_DEF}
+    <image id="sgCardImg" width="{cw}" height="{csh}" preserveAspectRatio="none" href="data:image/webp;base64,{cb64}"/>
+    <image id="sgBoardImg" width="{bw}" height="{bsh}" preserveAspectRatio="none" href="data:image/webp;base64,{bb64}"/>
+    <mask id="heatMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="490">
+{mask_rects_block}
+    </mask>
+    <mask id="legMask" maskUnits="userSpaceOnUse" x="990" y="435" width="130" height="30">
+{leg_mask_block}
+    </mask>
+  </defs>
+
+  <rect width="1200" height="490" rx="22" fill="#0e0e12"/>
+  <rect width="1200" height="490" rx="22" fill="url(#dots)"/>
+  <rect x="0.5" y="0.5" width="1199" height="489" rx="21.5" fill="none" stroke="#26262f"/>
+  <rect x="80" y="0.5" width="1040" height="1.5" rx="1" fill="url(#staticAccent)" opacity="0.72"/>
 
   <text x="48" y="70" class="s" font-size="31" font-weight="800" letter-spacing="-0.8" fill="#f1f1ec"><tspan fill="url(#staticAccent)">{six_month_total:,}</tspan><tspan font-size="26" font-weight="700" dx="10">contributions in the last 6 months</tspan></text>
 
 {months_block}
 {base_block}
 
-  <!-- Unified 3D WebGL ShaderGradient wave flowing seamlessly across all active day cells -->
   <g mask="url(#heatMask)">
     <g transform="translate(46,125) scale({bsx:.6f},{bsy:.6f})">
       <use href="#sgBoardImg" class="sg-board"/>
@@ -545,38 +529,17 @@ def main() -> None:
     sg = load_sg_assets()
     data = fetch_github_data()
 
-    follower_goal = 100 if data["followers"] < 100 else ((data["followers"] // 100) + 1) * 100
-    f_pct = round(100 * data["followers"] / follower_goal)
-    star_goal = 100 if data["total_stars"] < 100 else ((data["total_stars"] // 100) + 1) * 100
-    s_pct = round(100 * data["total_stars"] / star_goal)
-
     files: dict[str, str] = {
-        "hero.svg": render_hero(data),
-        "btn-github.svg": render_button(174, True, "@aaryanrwt"),
-        "btn-athena.svg": render_button(
-            204, False, data["top_repo_name"], f"{data['top_repo_stars']} ★"
-        ),
-        "btn-x.svg": render_button(184, False, "X", "@aaryanrwt"),
-        "btn-email.svg": render_button(190, False, "Email", "say hi →"),
-        "stats.svg": render_stats(data, sg),
-        "card-followers.svg": render_mini_card(
-            eyebrow="GITHUB · @AARYANRWT",
-            cta_text="Follow →",
-            big_num=data["followers"],
-            unit_text="followers",
-            goal=follower_goal,
-            footer_text=f"{f_pct}% of {follower_goal} followers milestone",
-        ),
-        "card-stars.svg": render_mini_card(
-            eyebrow=f"OPEN SOURCE · {data['public_repos']} REPOS",
-            cta_text="Explore →",
-            big_num=data["total_stars"],
-            unit_text="stars earned",
-            goal=star_goal,
-            footer_text=f"{s_pct}% of {star_goal} stars · flagship: {data['top_repo_name']} ({data['top_repo_stars']} ★)",
-        ),
+        "hero.svg": render_split_hero(data, sg),
+        "chip-github.svg": render_contact_chip(202, "GitHub", "@aaryanrwt", "#48F7C6"),
+        "chip-x.svg": render_contact_chip(166, "X", "@aaryanrwt", "#33E2F8"),
+        "chip-email.svg": render_contact_chip(268, "Email", "aaryan28rwt@gmail.com", "#65A6FF"),
         "heatmap.svg": render_heatmap(data, sg),
     }
+
+    for proj in FEATURED_PROJECTS:
+        stars = data["repo_stars_map"].get(proj["name"].lower(), proj["default_stars"])
+        files[f"proj-{proj['slug']}.svg"] = render_project_card(proj, stars)
 
     for name, content in files.items():
         out = IMG_DIR / name

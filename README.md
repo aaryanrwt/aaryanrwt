@@ -1,21 +1,18 @@
-<a href="https://github.com/aaryanrwt"><img src="img/hero.svg" width="100%" alt="Hi, I'm Aaryan. I work for my girlfriend." /></a>
+<a href="https://github.com/aaryanrwt"><img src="img/hero.svg" width="100%" alt="Aaryan Rawat — I work for my girlfriend." /></a>
 
 <p align="center">
-  <a href="https://github.com/aaryanrwt"><img src="img/btn-github.svg" height="40" alt="@aaryanrwt" /></a>&nbsp;
-  <a href="https://github.com/aaryanrwt/athena"><img src="img/btn-athena.svg" height="40" alt="athena repository" /></a>&nbsp;
-  <a href="https://x.com/aaryanrwt"><img src="img/btn-x.svg" height="40" alt="X @aaryanrwt" /></a>&nbsp;
-  <a href="mailto:aaryan28rwt@gmail.com"><img src="img/btn-email.svg" height="40" alt="Email Aaryan" /></a>
-</p>
-
-<img src="img/stats.svg" width="100%" alt="On GitHub — contributions in the last year, most productive month and single-day record" />
-
-<p align="center">
-  <a href="https://github.com/aaryanrwt"><img src="img/card-followers.svg" width="49%" alt="GitHub followers" /></a>
-  <a href="https://github.com/aaryanrwt?tab=repositories"><img src="img/card-stars.svg" width="49%" alt="Open-source repositories and stars" /></a>
+  <a href="https://github.com/aaryanrwt"><img src="img/chip-github.svg" height="34" alt="GitHub @aaryanrwt" /></a>&nbsp;&nbsp;
+  <a href="https://x.com/aaryanrwt"><img src="img/chip-x.svg" height="34" alt="X @aaryanrwt" /></a>&nbsp;&nbsp;
+  <a href="mailto:aaryan28rwt@gmail.com"><img src="img/chip-email.svg" height="34" alt="Email aaryan28rwt@gmail.com" /></a>
 </p>
 
 <p align="center">
-  <a href="mailto:aaryan28rwt@gmail.com"><b>Want to talk AI, Python or developer tools? Reach out by email →</b></a>
+  <a href="https://github.com/aaryanrwt/athena"><img src="img/proj-athena.svg" width="49%" alt="athena — Deterministic Git & AST change intelligence engine and MCP server" /></a>
+  <a href="https://github.com/aaryanrwt/Veyra"><img src="img/proj-veyra.svg" width="49%" alt="Veyra — Open-source orchestration runtime for AI coding agents" /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/aaryanrwt/kyrex"><img src="img/proj-kyrex.svg" width="49%" alt="kyrex — Operating layer for Python dependencies and isolated environments" /></a>
+  <a href="https://github.com/aaryanrwt/Rivox"><img src="img/proj-rivox.svg" width="49%" alt="Rivox — Universal polyglot build coordination engine" /></a>
 </p>
 
 <img src="img/heatmap.svg" width="100%" alt="Contributions per day over the last 6 months" />
@@ -23,7 +20,7 @@
 <br />
 
 <p align="center">
-  <sub><b>LANGUAGES &amp; CORE ML</b> · <b>MLOPS, INFERENCE &amp; AGENT STACK</b> · <b>FRONTIER LLMS &amp; INFRA</b></sub>
+  <sub><b>LANGUAGES &amp; CORE ML</b> · <b>VECTOR, AGENTS &amp; RUNTIME</b> · <b>FRONTIER LLMS &amp; INFRA</b></sub>
 </p>
 
 <p align="center">
@@ -38,19 +35,14 @@
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/scikitlearn/scikitlearn-original.svg" width="36" height="36" alt="Scikit-learn" title="Scikit-learn" />&nbsp;&nbsp;
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytorch/pytorch-original.svg" width="36" height="36" alt="PyTorch" title="PyTorch" />&nbsp;&nbsp;
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tensorflow/tensorflow-original.svg" width="36" height="36" alt="TensorFlow" title="TensorFlow" />&nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/opencv/opencv-original.svg" width="36" height="36" alt="OpenCV" title="OpenCV" />&nbsp;&nbsp;
-  <img src="https://cdn.simpleicons.org/onnx/3E82FF" width="36" height="36" alt="ONNX" title="ONNX Runtime" />&nbsp;&nbsp;
-  <img src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/nvidia-color.svg" width="36" height="36" alt="NVIDIA CUDA" title="NVIDIA CUDA" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/opencv/opencv-original.svg" width="36" height="36" alt="OpenCV" title="OpenCV" />
 </p>
 
 <p align="center">
-  <img src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/vllm-color.svg" width="36" height="36" alt="vLLM" title="vLLM" />&nbsp;&nbsp;
-  <img src="https://cdn.simpleicons.org/ray/028CF0" width="36" height="36" alt="Ray" title="Ray Distributed ML" />&nbsp;&nbsp;
-  <img src="https://cdn.simpleicons.org/weightsandbiases/FFBE00" width="36" height="36" alt="Weights &amp; Biases" title="Weights &amp; Biases" />&nbsp;&nbsp;
-  <img src="https://cdn.simpleicons.org/mlflow/0194E2" width="36" height="36" alt="MLflow" title="MLflow" />&nbsp;&nbsp;
+  <img src="https://cdn.simpleicons.org/onnx/3E82FF" width="36" height="36" alt="ONNX" title="ONNX Runtime" />&nbsp;&nbsp;
+  <img src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/nvidia-color.svg" width="36" height="36" alt="NVIDIA CUDA" title="NVIDIA CUDA" />&nbsp;&nbsp;
   <img src="https://cdn.simpleicons.org/qdrant/DC244C" width="36" height="36" alt="Qdrant" title="Qdrant Vector DB" />&nbsp;&nbsp;
   <img src="https://cdn.simpleicons.org/milvus/00A1EA" width="36" height="36" alt="Milvus" title="Milvus Vector DB" />&nbsp;&nbsp;
-  <img src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/gradio-color.svg" width="36" height="36" alt="Gradio" title="Gradio" />&nbsp;&nbsp;
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/modelcontextprotocol/ffffff" />
     <source media="(prefers-color-scheme: light)" srcset="https://cdn.simpleicons.org/modelcontextprotocol/000000" />
@@ -60,16 +52,16 @@
   <img src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/langgraph-color.svg" width="36" height="36" alt="LangGraph" title="LangGraph" />&nbsp;&nbsp;
   <img src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/llamaindex-color.svg" width="36" height="36" alt="LlamaIndex" title="LlamaIndex" />&nbsp;&nbsp;
   <img src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/crewai-color.svg" width="36" height="36" alt="CrewAI" title="CrewAI" />&nbsp;&nbsp;
-  <img src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/dify-color.svg" width="36" height="36" alt="Dify" title="Dify" />&nbsp;&nbsp;
-  <img src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/huggingface-color.svg" width="36" height="36" alt="Hugging Face" title="Hugging Face" />
-</p>
-
-<p align="center">
+  <img src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/huggingface-color.svg" width="36" height="36" alt="Hugging Face" title="Hugging Face" />&nbsp;&nbsp;
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/ollama/ffffff" />
     <source media="(prefers-color-scheme: light)" srcset="https://cdn.simpleicons.org/ollama/000000" />
     <img src="https://cdn.simpleicons.org/ollama/ffffff" width="36" height="36" alt="Ollama" title="Ollama" />
   </picture>&nbsp;&nbsp;
+  <img src="https://cdn.simpleicons.org/fastapi/009688" width="36" height="36" alt="FastAPI" title="FastAPI" />
+</p>
+
+<p align="center">
   <img src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/claude-color.svg" width="36" height="36" alt="Claude" title="Claude" />&nbsp;&nbsp;
   <img src="https://img.icons8.com/color/48/chatgpt.png" width="36" height="36" alt="ChatGPT" title="ChatGPT" />&nbsp;&nbsp;
   <img src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/gemini-color.svg" width="36" height="36" alt="Gemini" title="Gemini" />&nbsp;&nbsp;
@@ -78,7 +70,6 @@
   <img src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/mistral-color.svg" width="36" height="36" alt="Mistral" title="Mistral AI" />&nbsp;&nbsp;
   <img src="https://cdn.simpleicons.org/pydantic/E92063" width="36" height="36" alt="Pydantic" title="Pydantic" />&nbsp;&nbsp;
   <img src="https://cdn.simpleicons.org/uv/DE5FE9" width="36" height="36" alt="uv" title="Astral uv" />&nbsp;&nbsp;
-  <img src="https://cdn.simpleicons.org/fastapi/009688" width="36" height="36" alt="FastAPI" title="FastAPI" />&nbsp;&nbsp;
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" width="36" height="36" alt="Docker" title="Docker" />&nbsp;&nbsp;
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" width="36" height="36" alt="Git" title="Git" />&nbsp;&nbsp;
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" width="36" height="36" alt="VS Code" title="VS Code" />&nbsp;&nbsp;
@@ -86,5 +77,5 @@
 </p>
 
 <p align="center">
-  <sub>3D moving gradient powered by <a href="https://github.com/ruucm/shadergradient">shadergradient</a> · numbers redrawn every night by a GitHub Action · <a href="https://github.com/aaryanrwt">@aaryanrwt</a></sub>
+  <sub>3D moving gradient powered by <a href="https://github.com/ruucm/shadergradient">shadergradient</a> · telemetry synced nightly via GitHub Actions · <a href="https://github.com/aaryanrwt">@aaryanrwt</a></sub>
 </p>
