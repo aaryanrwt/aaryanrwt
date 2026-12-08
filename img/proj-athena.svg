@@ -9,167 +9,9 @@
       <stop offset="55%" stop-color="#33E2F8"/>
       <stop offset="100%" stop-color="#65A6FF"/>
     </linearGradient>
-    <clipPath id="ath_py_clip">
-      <rect x="786" y="56" width="118" height="36" rx="18"/>
-    </clipPath>
-    <filter id="ath_py_sdf" x="786" y="56" width="118" height="36" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-      <feImage href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANwAAAAqCAYAAADYkTWFAAAEuElEQVR42u2dzY7bNhSFz5XHAySTIOlk0VWeI0BepZu+yTxWH6eLAgWyaAcBEhSWSN4sRMpX16Rkz7jzl3MAQRLlsQ2Tn88lPdCRm5sbBUVRD6ILAPj9+hqDKoIqBgAhHwcAMR/HcgwgmfMIIOW2lNsSADVt5VjzYxWA5vPZ5tpg2uHaUDtWrbYvtZ1y3bzQcQ97xgPj6PcucpbnW+svNa9T6381j5uNnbLl9lrbNEbNuT2OIlNbAsaxLzKOfZGRk3weRBBzWxBBEBmZEsFvt7cjcF+GAZ+urgBVDKrY5a1325CBLHAWKIODctqLTHAmu6lC85vXDGWzE9zgVndNFzpN1zpX9f8ZhC9AcuKXj576fBkgbVxX3+b7KgMh/rVVp2u1LWXQLGTJQBbNPrp9AWgGUwZqEEHvtl3eggg+f/++d7h/QsDfu90MMgvX4Jwv5mMPWDLul7yrGbdrOpyDaM3Rju1s1sxPCFDXd9LoK7mrE9bGkEh9vBkwWyBGe1wBMDonGxoQXoewB+5rjPir79Eb95oA82WlgWuCzJePR5SMaO1XykJC9HODKwbYJThb1U6tQprg82PWAujcMHoIK+VkKSUHEbxLaQ/ct5TwJYR9eehLw0K6BaziWsl9s1ThOgIowkTdF05xYMna/LA2dk0FlQyQ1g19OepL0QLflQXuv5RwK3IA2UnudcLcilBRjw2lnftJwwTUzBXhx3w5d2sRKa9b+MWVVxa4XhXfUpqXiLV5l4drYfWQYFHPEUbx88jGGC+rploBceaA+fwyP88FAAwAkNJ82b4y/1qCi2BRPwOItTmk/0nCr1ekAlrZR7+UurJSSMAogliZL1ZMqUC4sQ6X6GAUdX4AjROKdbjV37soiro3gIvAURR1fgA7OhpFPZw6fgQUReAoisBRFEXgKIrAURRF4CiKwFEUgaMoisBRFIGjKIrAURSBoygCR1EUgaMoAkdRFIGjqOcEnPCzoCg8SHqOLNzjnaIonCWBSDxwwtuPU9TZAFOXBDQB12G8b55PFeH9/ynqboDB3eN1k+/UfIEM23YtO8DleRFAioDhIKimlUkHVWxERuC2GMMGoksEsXE91XRSA6EwW4B6oWBhIQWqGfrocjpEBJfF4S5V8SYDN4tTtYkgLrhuKSIYpiQliNRzBKsV7ljL3JhlyBnQbBJV13V4XRzuVUr4JaV9lKpPeyzxVS4RZOaAJhcZLRCNK3KBhnrMrPJaNvxStmFy4RzewZILLC37krm4BfC+60bg3qSEX0MYE1BdEHiBL7jAuVnYuMnFOnBBH/G6EBRS3FGYgErdM3PdR1MvjTldSOxtupdJAZ4SUFVnkJUU4UEVr+2iybsY8bHvsTOZxEMlszgY8EIleHwWTG4cb3LDykpoM9QRy5kHUglmJ5wvG6LZ9aUQRSxECzcg83mINlQxebhczn0wMd1DBqwc93l7v9nsgfsQAv7cbg/czLraBJIDymcf29Jy0e0aPwxqjodV43Rwv2f4UuDgcSInB74TyseHqfo3qndaMayVimv3/FcRSIZLRNAB6FT34Yol3dTsoyknk3c743r/hrAH7o+3bzkaKDxmJnfzb+Qe/3QoT+8fFn8A6FPzPCMEY9wAAAAASUVORK5CYII=" x="786" y="56" width="118" height="36" preserveAspectRatio="none" result="DMAP"/>
-      <feGaussianBlur in="SourceGraphic" stdDeviation="3.2" result="SOFT"/>
-      <feDisplacementMap in="SOFT" in2="DMAP" scale="11" xChannelSelector="R" yChannelSelector="B" result="DR"/>
-      <feColorMatrix in="DR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="CR"/>
-      <feDisplacementMap in="SOFT" in2="DMAP" scale="8" xChannelSelector="R" yChannelSelector="B" result="DG"/>
-      <feColorMatrix in="DG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="CG"/>
-      <feDisplacementMap in="SOFT" in2="DMAP" scale="5" xChannelSelector="R" yChannelSelector="B" result="DB"/>
-      <feColorMatrix in="DB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="CB"/>
-      <feBlend in="CR" in2="CG" mode="screen" result="RG"/>
-      <feBlend in="RG" in2="CB" mode="screen" result="RGB"/>
-      <feGaussianBlur in="RGB" stdDeviation="2.5"/>
-    </filter>
-    <filter id="ath_py_blur" x="-30%" y="-40%" width="160%" height="180%">
-      <feGaussianBlur stdDeviation="5.5"/>
-    </filter>
-    <linearGradient id="ath_py_core" x1="15%" y1="0%" x2="85%" y2="100%">
-      <stop offset="0%" stop-color="#171d29" stop-opacity="0.90"/>
-      <stop offset="50%" stop-color="#0d1119" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#121824" stop-opacity="0.90"/>
-    </linearGradient>
-    <linearGradient id="ath_py_dome" x1="50%" y1="0%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
-      <stop offset="32%" stop-color="#e6f7ff" stop-opacity="0.05"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="ath_py_rim1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.52"/>
-      <stop offset="22%" stop-color="#e0f7ff" stop-opacity="0.28"/>
-      <stop offset="50%" stop-color="#94a3b8" stop-opacity="0.09"/>
-      <stop offset="78%" stop-color="#a5b4fc" stop-opacity="0.30"/>
-      <stop offset="100%" stop-color="#a5b4fc" stop-opacity="0.26"/>
-    </linearGradient>
-    <linearGradient id="ath_py_rim2" x1="100%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
-      <stop offset="45%" stop-color="#48F7C6" stop-opacity="0.03"/>
-      <stop offset="100%" stop-color="#64748b" stop-opacity="0.14"/>
-    </linearGradient>
-    <linearGradient id="ath_py_opt" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#64748b" stop-opacity="0.24"/>
-      <stop offset="38%" stop-color="#ffffff" stop-opacity="0.16"/>
-      <stop offset="68%" stop-color="#65A6FF" stop-opacity="0.20"/>
-      <stop offset="100%" stop-color="#65A6FF" stop-opacity="0.24"/>
-    </linearGradient>
-    <linearGradient id="ath_py_caustic" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#64748b" stop-opacity="0"/>
-      <stop offset="25%" stop-color="#64748b" stop-opacity="0.75"/>
-      <stop offset="55%" stop-color="#65A6FF" stop-opacity="0.85"/>
-      <stop offset="80%" stop-color="#65A6FF" stop-opacity="0.7"/>
-      <stop offset="100%" stop-color="#65A6FF" stop-opacity="0"/>
-    </linearGradient>
-    <clipPath id="ath_mcp_clip">
-      <rect x="916" y="56" width="116" height="36" rx="18"/>
-    </clipPath>
-    <filter id="ath_mcp_sdf" x="916" y="56" width="116" height="36" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-      <feImage href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANwAAAAqCAYAAADYkTWFAAAEuElEQVR42u2dzY7bNhSFz5XHAySTIOlk0VWeI0BepZu+yTxWH6eLAgWyaAcBEhSWSN4sRMpX16Rkz7jzl3MAQRLlsQ2Tn88lPdCRm5sbBUVRD6ILAPj9+hqDKoIqBgAhHwcAMR/HcgwgmfMIIOW2lNsSADVt5VjzYxWA5vPZ5tpg2uHaUDtWrbYvtZ1y3bzQcQ97xgPj6PcucpbnW+svNa9T6381j5uNnbLl9lrbNEbNuT2OIlNbAsaxLzKOfZGRk3weRBBzWxBBEBmZEsFvt7cjcF+GAZ+urgBVDKrY5a1325CBLHAWKIODctqLTHAmu6lC85vXDGWzE9zgVndNFzpN1zpX9f8ZhC9AcuKXj576fBkgbVxX3+b7KgMh/rVVp2u1LWXQLGTJQBbNPrp9AWgGUwZqEEHvtl3eggg+f/++d7h/QsDfu90MMgvX4Jwv5mMPWDLul7yrGbdrOpyDaM3Rju1s1sxPCFDXd9LoK7mrE9bGkEh9vBkwWyBGe1wBMDonGxoQXoewB+5rjPir79Eb95oA82WlgWuCzJePR5SMaO1XykJC9HODKwbYJThb1U6tQprg82PWAujcMHoIK+VkKSUHEbxLaQ/ct5TwJYR9eehLw0K6BaziWsl9s1ThOgIowkTdF05xYMna/LA2dk0FlQyQ1g19OepL0QLflQXuv5RwK3IA2UnudcLcilBRjw2lnftJwwTUzBXhx3w5d2sRKa9b+MWVVxa4XhXfUpqXiLV5l4drYfWQYFHPEUbx88jGGC+rploBceaA+fwyP88FAAwAkNJ82b4y/1qCi2BRPwOItTmk/0nCr1ekAlrZR7+UurJSSMAogliZL1ZMqUC4sQ6X6GAUdX4AjROKdbjV37soiro3gIvAURR1fgA7OhpFPZw6fgQUReAoisBRFEXgKIrAURRF4CiKwFEUgaMoisBRFIGjKIrAURSBoygCR1EUgaMoAkdRFIGjqOcEnPCzoCg8SHqOLNzjnaIonCWBSDxwwtuPU9TZAFOXBDQB12G8b55PFeH9/ynqboDB3eN1k+/UfIEM23YtO8DleRFAioDhIKimlUkHVWxERuC2GMMGoksEsXE91XRSA6EwW4B6oWBhIQWqGfrocjpEBJfF4S5V8SYDN4tTtYkgLrhuKSIYpiQliNRzBKsV7ljL3JhlyBnQbBJV13V4XRzuVUr4JaV9lKpPeyzxVS4RZOaAJhcZLRCNK3KBhnrMrPJaNvxStmFy4RzewZILLC37krm4BfC+60bg3qSEX0MYE1BdEHiBL7jAuVnYuMnFOnBBH/G6EBRS3FGYgErdM3PdR1MvjTldSOxtupdJAZ4SUFVnkJUU4UEVr+2iybsY8bHvsTOZxEMlszgY8EIleHwWTG4cb3LDykpoM9QRy5kHUglmJ5wvG6LZ9aUQRSxECzcg83mINlQxebhczn0wMd1DBqwc93l7v9nsgfsQAv7cbg/czLraBJIDymcf29Jy0e0aPwxqjodV43Rwv2f4UuDgcSInB74TyseHqfo3qndaMayVimv3/FcRSIZLRNAB6FT34Yol3dTsoyknk3c743r/hrAH7o+3bzkaKDxmJnfzb+Qe/3QoT+8fFn8A6FPzPCMEY9wAAAAASUVORK5CYII=" x="916" y="56" width="116" height="36" preserveAspectRatio="none" result="DMAP"/>
-      <feGaussianBlur in="SourceGraphic" stdDeviation="3.2" result="SOFT"/>
-      <feDisplacementMap in="SOFT" in2="DMAP" scale="11" xChannelSelector="R" yChannelSelector="B" result="DR"/>
-      <feColorMatrix in="DR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="CR"/>
-      <feDisplacementMap in="SOFT" in2="DMAP" scale="8" xChannelSelector="R" yChannelSelector="B" result="DG"/>
-      <feColorMatrix in="DG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="CG"/>
-      <feDisplacementMap in="SOFT" in2="DMAP" scale="5" xChannelSelector="R" yChannelSelector="B" result="DB"/>
-      <feColorMatrix in="DB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="CB"/>
-      <feBlend in="CR" in2="CG" mode="screen" result="RG"/>
-      <feBlend in="RG" in2="CB" mode="screen" result="RGB"/>
-      <feGaussianBlur in="RGB" stdDeviation="2.5"/>
-    </filter>
-    <filter id="ath_mcp_blur" x="-30%" y="-40%" width="160%" height="180%">
-      <feGaussianBlur stdDeviation="5.5"/>
-    </filter>
-    <linearGradient id="ath_mcp_core" x1="15%" y1="0%" x2="85%" y2="100%">
-      <stop offset="0%" stop-color="#171d29" stop-opacity="0.90"/>
-      <stop offset="50%" stop-color="#0d1119" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#121824" stop-opacity="0.90"/>
-    </linearGradient>
-    <linearGradient id="ath_mcp_dome" x1="50%" y1="0%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
-      <stop offset="32%" stop-color="#e6f7ff" stop-opacity="0.05"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="ath_mcp_rim1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.52"/>
-      <stop offset="22%" stop-color="#e0f7ff" stop-opacity="0.28"/>
-      <stop offset="50%" stop-color="#94a3b8" stop-opacity="0.09"/>
-      <stop offset="78%" stop-color="#a5b4fc" stop-opacity="0.30"/>
-      <stop offset="100%" stop-color="#a5b4fc" stop-opacity="0.26"/>
-    </linearGradient>
-    <linearGradient id="ath_mcp_rim2" x1="100%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
-      <stop offset="45%" stop-color="#48F7C6" stop-opacity="0.03"/>
-      <stop offset="100%" stop-color="#64748b" stop-opacity="0.14"/>
-    </linearGradient>
-    <linearGradient id="ath_mcp_opt" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#64748b" stop-opacity="0.24"/>
-      <stop offset="38%" stop-color="#ffffff" stop-opacity="0.16"/>
-      <stop offset="68%" stop-color="#65A6FF" stop-opacity="0.20"/>
-      <stop offset="100%" stop-color="#65A6FF" stop-opacity="0.24"/>
-    </linearGradient>
-    <linearGradient id="ath_mcp_caustic" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#64748b" stop-opacity="0"/>
-      <stop offset="25%" stop-color="#64748b" stop-opacity="0.75"/>
-      <stop offset="55%" stop-color="#65A6FF" stop-opacity="0.85"/>
-      <stop offset="80%" stop-color="#65A6FF" stop-opacity="0.7"/>
-      <stop offset="100%" stop-color="#65A6FF" stop-opacity="0"/>
-    </linearGradient>
-    <clipPath id="ath_cta_clip">
-      <rect x="1044" y="56" width="114" height="36" rx="18"/>
-    </clipPath>
-    <filter id="ath_cta_sdf" x="1044" y="56" width="114" height="36" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-      <feImage href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANwAAAAqCAYAAADYkTWFAAAEuElEQVR42u2dzY7bNhSFz5XHAySTIOlk0VWeI0BepZu+yTxWH6eLAgWyaAcBEhSWSN4sRMpX16Rkz7jzl3MAQRLlsQ2Tn88lPdCRm5sbBUVRD6ILAPj9+hqDKoIqBgAhHwcAMR/HcgwgmfMIIOW2lNsSADVt5VjzYxWA5vPZ5tpg2uHaUDtWrbYvtZ1y3bzQcQ97xgPj6PcucpbnW+svNa9T6381j5uNnbLl9lrbNEbNuT2OIlNbAsaxLzKOfZGRk3weRBBzWxBBEBmZEsFvt7cjcF+GAZ+urgBVDKrY5a1325CBLHAWKIODctqLTHAmu6lC85vXDGWzE9zgVndNFzpN1zpX9f8ZhC9AcuKXj576fBkgbVxX3+b7KgMh/rVVp2u1LWXQLGTJQBbNPrp9AWgGUwZqEEHvtl3eggg+f/++d7h/QsDfu90MMgvX4Jwv5mMPWDLul7yrGbdrOpyDaM3Rju1s1sxPCFDXd9LoK7mrE9bGkEh9vBkwWyBGe1wBMDonGxoQXoewB+5rjPir79Eb95oA82WlgWuCzJePR5SMaO1XykJC9HODKwbYJThb1U6tQprg82PWAujcMHoIK+VkKSUHEbxLaQ/ct5TwJYR9eehLw0K6BaziWsl9s1ThOgIowkTdF05xYMna/LA2dk0FlQyQ1g19OepL0QLflQXuv5RwK3IA2UnudcLcilBRjw2lnftJwwTUzBXhx3w5d2sRKa9b+MWVVxa4XhXfUpqXiLV5l4drYfWQYFHPEUbx88jGGC+rploBceaA+fwyP88FAAwAkNJ82b4y/1qCi2BRPwOItTmk/0nCr1ekAlrZR7+UurJSSMAogliZL1ZMqUC4sQ6X6GAUdX4AjROKdbjV37soiro3gIvAURR1fgA7OhpFPZw6fgQUReAoisBRFEXgKIrAURRF4CiKwFEUgaMoisBRFIGjKIrAURSBoygCR1EUgaMoAkdRFIGjqOcEnPCzoCg8SHqOLNzjnaIonCWBSDxwwtuPU9TZAFOXBDQB12G8b55PFeH9/ynqboDB3eN1k+/UfIEM23YtO8DleRFAioDhIKimlUkHVWxERuC2GMMGoksEsXE91XRSA6EwW4B6oWBhIQWqGfrocjpEBJfF4S5V8SYDN4tTtYkgLrhuKSIYpiQliNRzBKsV7ljL3JhlyBnQbBJV13V4XRzuVUr4JaV9lKpPeyzxVS4RZOaAJhcZLRCNK3KBhnrMrPJaNvxStmFy4RzewZILLC37krm4BfC+60bg3qSEX0MYE1BdEHiBL7jAuVnYuMnFOnBBH/G6EBRS3FGYgErdM3PdR1MvjTldSOxtupdJAZ4SUFVnkJUU4UEVr+2iybsY8bHvsTOZxEMlszgY8EIleHwWTG4cb3LDykpoM9QRy5kHUglmJ5wvG6LZ9aUQRSxECzcg83mINlQxebhczn0wMd1DBqwc93l7v9nsgfsQAv7cbg/czLraBJIDymcf29Jy0e0aPwxqjodV43Rwv2f4UuDgcSInB74TyseHqfo3qndaMayVimv3/FcRSIZLRNAB6FT34Yol3dTsoyknk3c743r/hrAH7o+3bzkaKDxmJnfzb+Qe/3QoT+8fFn8A6FPzPCMEY9wAAAAASUVORK5CYII=" x="1044" y="56" width="114" height="36" preserveAspectRatio="none" result="DMAP"/>
-      <feGaussianBlur in="SourceGraphic" stdDeviation="3.2" result="SOFT"/>
-      <feDisplacementMap in="SOFT" in2="DMAP" scale="16" xChannelSelector="R" yChannelSelector="B" result="DR"/>
-      <feColorMatrix in="DR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="CR"/>
-      <feDisplacementMap in="SOFT" in2="DMAP" scale="12" xChannelSelector="R" yChannelSelector="B" result="DG"/>
-      <feColorMatrix in="DG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="CG"/>
-      <feDisplacementMap in="SOFT" in2="DMAP" scale="8" xChannelSelector="R" yChannelSelector="B" result="DB"/>
-      <feColorMatrix in="DB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="CB"/>
-      <feBlend in="CR" in2="CG" mode="screen" result="RG"/>
-      <feBlend in="RG" in2="CB" mode="screen" result="RGB"/>
-      <feGaussianBlur in="RGB" stdDeviation="2.5"/>
-    </filter>
-    <filter id="ath_cta_blur" x="-30%" y="-40%" width="160%" height="180%">
-      <feGaussianBlur stdDeviation="5.5"/>
-    </filter>
-    <linearGradient id="ath_cta_core" x1="15%" y1="0%" x2="85%" y2="100%">
-      <stop offset="0%" stop-color="#171d29" stop-opacity="0.90"/>
-      <stop offset="50%" stop-color="#0d1119" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#121824" stop-opacity="0.90"/>
-    </linearGradient>
-    <linearGradient id="ath_cta_dome" x1="50%" y1="0%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/>
-      <stop offset="32%" stop-color="#e6f7ff" stop-opacity="0.08"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="ath_cta_rim1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.82"/>
-      <stop offset="22%" stop-color="#e0f7ff" stop-opacity="0.28"/>
-      <stop offset="50%" stop-color="#94a3b8" stop-opacity="0.15"/>
-      <stop offset="78%" stop-color="#33E2F8" stop-opacity="0.30"/>
-      <stop offset="100%" stop-color="#33E2F8" stop-opacity="0.55"/>
-    </linearGradient>
-    <linearGradient id="ath_cta_rim2" x1="100%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
-      <stop offset="45%" stop-color="#48F7C6" stop-opacity="0.03"/>
-      <stop offset="100%" stop-color="#48F7C6" stop-opacity="0.36"/>
-    </linearGradient>
-    <linearGradient id="ath_cta_opt" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#48F7C6" stop-opacity="0.55"/>
-      <stop offset="38%" stop-color="#ffffff" stop-opacity="0.16"/>
-      <stop offset="68%" stop-color="#33E2F8" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#65A6FF" stop-opacity="0.55"/>
-    </linearGradient>
-    <linearGradient id="ath_cta_caustic" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#48F7C6" stop-opacity="0"/>
-      <stop offset="25%" stop-color="#48F7C6" stop-opacity="0.75"/>
-      <stop offset="55%" stop-color="#33E2F8" stop-opacity="0.85"/>
-      <stop offset="80%" stop-color="#65A6FF" stop-opacity="0.7"/>
-      <stop offset="100%" stop-color="#65A6FF" stop-opacity="0"/>
+    <linearGradient id="ctaBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#181c28"/>
+      <stop offset="100%" stop-color="#10131b"/>
     </linearGradient>
   </defs>
   <rect width="1200" height="148" rx="20" fill="#0e0f14"/>
@@ -180,55 +22,13 @@
   <text x="44" y="80" class="m" font-size="17" fill="#7c8294">aaryanrwt / <tspan class="s" font-size="28" font-weight="800" letter-spacing="-0.8" fill="#f4f6fa">athena</tspan></text>
   <text x="44" y="114" class="s" font-size="16" fill="#b6bac8">Deterministic Git &amp; AST change intelligence engine built as a native Model Context Protocol server.</text>
 
-  <g>
-    <rect x="786" y="57.5" width="118" height="36" rx="18" fill="#000000" opacity="0.50" filter="url(#ath_py_blur)"/>
-    <g clip-path="url(#ath_py_clip)">
-      <rect x="786" y="56" width="118" height="36" rx="18" fill="url(#ath_py_core)"/>
-      <g filter="url(#ath_py_sdf)" opacity="0.48">
-        <rect x="787.5" y="57.5" width="115.0" height="33.0" rx="16.5" fill="none" stroke="url(#ath_py_opt)" stroke-width="5.5"/>
-        <ellipse cx="802.5" cy="63.9" rx="18.9" ry="10.8" fill="#48F7C6" opacity="0.12"/>
-        <ellipse cx="887.5" cy="84.8" rx="21.2" ry="10.8" fill="#33E2F8" opacity="0.12"/>
-      </g>
-      <ellipse cx="845.0" cy="93.0" rx="44.8" ry="8.6" fill="url(#ath_py_caustic)" opacity="0.10" filter="url(#ath_py_blur)"/>
-      <rect x="788.0" y="56.8" width="114.0" height="17.3" rx="16.0" fill="url(#ath_py_dome)"/>
-    </g>
-    <rect x="786.6" y="56.6" width="116.8" height="34.8" rx="17.4" fill="none" stroke="url(#ath_py_rim1)" stroke-width="1.2"/>
-    <rect x="787.8" y="57.8" width="114.4" height="32.4" rx="16.2" fill="none" stroke="url(#ath_py_rim2)" stroke-width="0.75"/>
-  </g>
+  <rect x="786" y="56" width="118" height="36" rx="18" fill="#13151e" stroke="#272b3a"/>
   <circle cx="807" cy="74" r="4" fill="#4f8cc9"/>
-  <text x="819" y="78.5" class="m" font-size="12.5" font-weight="600" fill="#e2e8f4">Python</text>
+  <text x="819" y="78.5" class="m" font-size="12.5" font-weight="600" fill="#dde2ee">Python</text>
 
-  <g>
-    <rect x="916" y="57.5" width="116" height="36" rx="18" fill="#000000" opacity="0.50" filter="url(#ath_mcp_blur)"/>
-    <g clip-path="url(#ath_mcp_clip)">
-      <rect x="916" y="56" width="116" height="36" rx="18" fill="url(#ath_mcp_core)"/>
-      <g filter="url(#ath_mcp_sdf)" opacity="0.48">
-        <rect x="917.5" y="57.5" width="113.0" height="33.0" rx="16.5" fill="none" stroke="url(#ath_mcp_opt)" stroke-width="5.5"/>
-        <ellipse cx="932.2" cy="63.9" rx="18.6" ry="10.8" fill="#48F7C6" opacity="0.12"/>
-        <ellipse cx="1015.8" cy="84.8" rx="20.9" ry="10.8" fill="#33E2F8" opacity="0.12"/>
-      </g>
-      <ellipse cx="974.0" cy="93.0" rx="44.1" ry="8.6" fill="url(#ath_mcp_caustic)" opacity="0.10" filter="url(#ath_mcp_blur)"/>
-      <rect x="918.0" y="56.8" width="112.0" height="17.3" rx="16.0" fill="url(#ath_mcp_dome)"/>
-    </g>
-    <rect x="916.6" y="56.6" width="114.8" height="34.8" rx="17.4" fill="none" stroke="url(#ath_mcp_rim1)" stroke-width="1.2"/>
-    <rect x="917.8" y="57.8" width="112.4" height="32.4" rx="16.2" fill="none" stroke="url(#ath_mcp_rim2)" stroke-width="0.75"/>
-  </g>
-  <text x="974" y="78.5" class="m" font-size="12.5" font-weight="600" fill="#b8c1d4" text-anchor="middle">AST · MCP</text>
+  <rect x="916" y="56" width="116" height="36" rx="18" fill="#13151e" stroke="#272b3a"/>
+  <text x="974" y="78.5" class="m" font-size="12.5" font-weight="600" fill="#a2a9bd" text-anchor="middle">AST · MCP</text>
 
-  <g>
-    <rect x="1044" y="57.5" width="114" height="36" rx="18" fill="#000000" opacity="0.50" filter="url(#ath_cta_blur)"/>
-    <g clip-path="url(#ath_cta_clip)">
-      <rect x="1044" y="56" width="114" height="36" rx="18" fill="url(#ath_cta_core)"/>
-      <g filter="url(#ath_cta_sdf)" opacity="0.85">
-        <rect x="1045.5" y="57.5" width="111.0" height="33.0" rx="16.5" fill="none" stroke="url(#ath_cta_opt)" stroke-width="5.5"/>
-        <ellipse cx="1060.0" cy="63.9" rx="18.2" ry="10.8" fill="#48F7C6" opacity="0.28"/>
-        <ellipse cx="1142.0" cy="84.8" rx="20.5" ry="10.8" fill="#33E2F8" opacity="0.28"/>
-      </g>
-      <ellipse cx="1101.0" cy="93.0" rx="43.3" ry="8.6" fill="url(#ath_cta_caustic)" opacity="0.22" filter="url(#ath_cta_blur)"/>
-      <rect x="1046.0" y="56.8" width="110.0" height="17.3" rx="16.0" fill="url(#ath_cta_dome)"/>
-    </g>
-    <rect x="1044.6" y="56.6" width="112.8" height="34.8" rx="17.4" fill="none" stroke="url(#ath_cta_rim1)" stroke-width="1.2"/>
-    <rect x="1045.8" y="57.8" width="110.4" height="32.4" rx="16.2" fill="none" stroke="url(#ath_cta_rim2)" stroke-width="0.75"/>
-  </g>
-  <text x="1101" y="78.5" class="m" font-size="13" font-weight="700" fill="#f5f8fc" text-anchor="middle"><tspan fill="#48F7C6">★</tspan> 30  <tspan fill="#48F7C6">↗</tspan></text>
+  <rect x="1044" y="56" width="114" height="36" rx="18" fill="url(#ctaBg)" stroke="url(#staticAccent)" stroke-width="1.1"/>
+  <text x="1101" y="78.5" class="m" font-size="13" font-weight="700" fill="#f4f7fc" text-anchor="middle"><tspan fill="#48F7C6">★</tspan> 30  <tspan fill="#48F7C6">↗</tspan></text>
 </svg>

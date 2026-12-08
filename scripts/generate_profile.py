@@ -26,7 +26,6 @@ IMG_DIR = ROOT / "img"
 SCRIPT_DIR = Path(__file__).resolve().parent
 ASSETS_JSON = SCRIPT_DIR / "shadergradient_assets.json"
 STACK_ICONS_JSON = SCRIPT_DIR / "stack_icons.json"
-LIQUID_GLASS_JSON = SCRIPT_DIR / "liquid_glass_map.json"
 
 FONT_CSS = """
     .s { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
@@ -53,10 +52,6 @@ def load_sg_assets() -> dict:
 
 def load_stack_icons() -> list[dict]:
     return json.loads(STACK_ICONS_JSON.read_text(encoding="utf-8"))
-
-
-def load_lg_map() -> str:
-    return json.loads(LIQUID_GLASS_JSON.read_text(encoding="utf-8"))["png_b64"]
 
 
 def animated_style(sg: dict, include_card: bool = True, include_board: bool = False) -> str:
@@ -281,136 +276,41 @@ def render_split_hero(data: dict, sg: dict) -> str:
 """
 
 
-def liquid_glass_defs(
-    uid: str,
-    px: float,
-    py: float,
-    pw: float,
-    ph: float,
-    rx: float,
-    lg_b64: str,
-    primary: bool = True,
-) -> str:
-    """SVG defs implementing rdev/liquid-glass-react SDF optical rim dispersion, dome sheen & caustics."""
-    s_r, s_g, s_b = (16, 12, 8) if primary else (11, 8, 5)
-    rim_a = "0.82" if primary else "0.52"
-    rim_mid = "0.15" if primary else "0.09"
-    rim_b = "#33E2F8" if primary else "#a5b4fc"
-    rim_b_op = "0.55" if primary else "0.26"
-    c1 = "#48F7C6" if primary else "#64748b"
-    c2 = "#33E2F8" if primary else "#65A6FF"
-    return f"""    <clipPath id="{uid}_clip">
-      <rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="{rx}"/>
-    </clipPath>
-    <filter id="{uid}_sdf" x="{px}" y="{py}" width="{pw}" height="{ph}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-      <feImage href="data:image/png;base64,{lg_b64}" x="{px}" y="{py}" width="{pw}" height="{ph}" preserveAspectRatio="none" result="DMAP"/>
-      <feGaussianBlur in="SourceGraphic" stdDeviation="3.2" result="SOFT"/>
-      <feDisplacementMap in="SOFT" in2="DMAP" scale="{s_r}" xChannelSelector="R" yChannelSelector="B" result="DR"/>
-      <feColorMatrix in="DR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="CR"/>
-      <feDisplacementMap in="SOFT" in2="DMAP" scale="{s_g}" xChannelSelector="R" yChannelSelector="B" result="DG"/>
-      <feColorMatrix in="DG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="CG"/>
-      <feDisplacementMap in="SOFT" in2="DMAP" scale="{s_b}" xChannelSelector="R" yChannelSelector="B" result="DB"/>
-      <feColorMatrix in="DB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="CB"/>
-      <feBlend in="CR" in2="CG" mode="screen" result="RG"/>
-      <feBlend in="RG" in2="CB" mode="screen" result="RGB"/>
-      <feGaussianBlur in="RGB" stdDeviation="2.5"/>
-    </filter>
-    <filter id="{uid}_blur" x="-30%" y="-40%" width="160%" height="180%">
-      <feGaussianBlur stdDeviation="5.5"/>
-    </filter>
-    <linearGradient id="{uid}_core" x1="15%" y1="0%" x2="85%" y2="100%">
-      <stop offset="0%" stop-color="#171d29" stop-opacity="0.90"/>
-      <stop offset="50%" stop-color="#0d1119" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#121824" stop-opacity="0.90"/>
-    </linearGradient>
-    <linearGradient id="{uid}_dome" x1="50%" y1="0%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="{"0.24" if primary else "0.16"}"/>
-      <stop offset="32%" stop-color="#e6f7ff" stop-opacity="{"0.08" if primary else "0.05"}"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="{uid}_rim1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="{rim_a}"/>
-      <stop offset="22%" stop-color="#e0f7ff" stop-opacity="0.28"/>
-      <stop offset="50%" stop-color="#94a3b8" stop-opacity="{rim_mid}"/>
-      <stop offset="78%" stop-color="{rim_b}" stop-opacity="0.30"/>
-      <stop offset="100%" stop-color="{rim_b}" stop-opacity="{rim_b_op}"/>
-    </linearGradient>
-    <linearGradient id="{uid}_rim2" x1="100%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
-      <stop offset="45%" stop-color="#48F7C6" stop-opacity="0.03"/>
-      <stop offset="100%" stop-color="{c1}" stop-opacity="{"0.36" if primary else "0.14"}"/>
-    </linearGradient>
-    <linearGradient id="{uid}_opt" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{c1}" stop-opacity="{"0.55" if primary else "0.24"}"/>
-      <stop offset="38%" stop-color="#ffffff" stop-opacity="0.16"/>
-      <stop offset="68%" stop-color="{c2}" stop-opacity="{"0.45" if primary else "0.20"}"/>
-      <stop offset="100%" stop-color="#65A6FF" stop-opacity="{"0.55" if primary else "0.24"}"/>
-    </linearGradient>
-    <linearGradient id="{uid}_caustic" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{c1}" stop-opacity="0"/>
-      <stop offset="25%" stop-color="{c1}" stop-opacity="0.75"/>
-      <stop offset="55%" stop-color="{c2}" stop-opacity="0.85"/>
-      <stop offset="80%" stop-color="#65A6FF" stop-opacity="0.7"/>
-      <stop offset="100%" stop-color="#65A6FF" stop-opacity="0"/>
-    </linearGradient>"""
-
-
-def liquid_glass_body(
-    uid: str,
-    px: float,
-    py: float,
-    pw: float,
-    ph: float,
-    rx: float,
-    primary: bool = True,
-) -> str:
-    """Render layered Apple Liquid Glass surface (SDF optical lens + dome + dual Fresnel rims)."""
-    glow_op = "0.22" if primary else "0.10"
-    ring_op = "0.85" if primary else "0.48"
-    return f"""  <g>
-    <rect x="{px}" y="{py + 1.5}" width="{pw}" height="{ph}" rx="{rx}" fill="#000000" opacity="0.50" filter="url(#{uid}_blur)"/>
-    <g clip-path="url(#{uid}_clip)">
-      <rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="{rx}" fill="url(#{uid}_core)"/>
-      <g filter="url(#{uid}_sdf)" opacity="{ring_op}">
-        <rect x="{px + 1.5:.1f}" y="{py + 1.5:.1f}" width="{pw - 3:.1f}" height="{ph - 3:.1f}" rx="{max(rx - 1.5, 1):.1f}" fill="none" stroke="url(#{uid}_opt)" stroke-width="5.5"/>
-        <ellipse cx="{px + pw * 0.14:.1f}" cy="{py + ph * 0.22:.1f}" rx="{pw * 0.16:.1f}" ry="{ph * 0.30:.1f}" fill="#48F7C6" opacity="{"0.28" if primary else "0.12"}"/>
-        <ellipse cx="{px + pw * 0.86:.1f}" cy="{py + ph * 0.80:.1f}" rx="{pw * 0.18:.1f}" ry="{ph * 0.30:.1f}" fill="#33E2F8" opacity="{"0.28" if primary else "0.12"}"/>
-      </g>
-      <ellipse cx="{px + pw * 0.5:.1f}" cy="{py + ph + 1:.1f}" rx="{pw * 0.38:.1f}" ry="{ph * 0.24:.1f}" fill="url(#{uid}_caustic)" opacity="{glow_op}" filter="url(#{uid}_blur)"/>
-      <rect x="{px + 2:.1f}" y="{py + 0.8:.1f}" width="{pw - 4:.1f}" height="{ph * 0.48:.1f}" rx="{max(rx - 2, 1):.1f}" fill="url(#{uid}_dome)"/>
-    </g>
-    <rect x="{px + 0.6:.1f}" y="{py + 0.6:.1f}" width="{pw - 1.2:.1f}" height="{ph - 1.2:.1f}" rx="{max(rx - 0.6, 1):.1f}" fill="none" stroke="url(#{uid}_rim1)" stroke-width="1.2"/>
-    <rect x="{px + 1.8:.1f}" y="{py + 1.8:.1f}" width="{pw - 3.6:.1f}" height="{ph - 3.6:.1f}" rx="{max(rx - 1.8, 1):.1f}" fill="none" stroke="url(#{uid}_rim2)" stroke-width="0.75"/>
-  </g>"""
-
-
-def render_contact_chip(uid: str, pw: int, label: str, detail: str, lg_b64: str) -> str:
-    pad_x, pad_y = 6, 4
-    w = pw + pad_x * 2
-    ph = 38
-    h = ph + pad_y * 2
-    rx = ph / 2
-    cy = pad_y + ph / 2 + 4.5
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{html.escape(label)} {html.escape(detail)}">
+def render_contact_chip(width: int, label: str, detail: str) -> str:
+    """Clean Linear/Raycast-inspired dark obsidian pill with precision hairline rim and zero muddy blur."""
+    h = 36
+    rx = h / 2
+    uid = re.sub(r"[^a-z0-9]", "", label.lower())
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {h}" width="{width}" height="{h}" role="img" aria-label="{html.escape(label)} {html.escape(detail)}">
   <style>{FONT_CSS}</style>
   <defs>
-{liquid_glass_defs(uid, pad_x, pad_y, pw, ph, rx, lg_b64, primary=True)}
+    <linearGradient id="bg_{uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#171923"/>
+      <stop offset="100%" stop-color="#0e1017"/>
+    </linearGradient>
+    <linearGradient id="bd_{uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3c4257"/>
+      <stop offset="45%" stop-color="#282c3b"/>
+      <stop offset="100%" stop-color="#1d202b"/>
+    </linearGradient>
   </defs>
-{liquid_glass_body(uid, pad_x, pad_y, pw, ph, rx, primary=True)}
-  <text x="{w / 2:.1f}" y="{cy:.1f}" class="m" font-size="13" font-weight="700" fill="#f5f8fc" text-anchor="middle">{html.escape(label)}<tspan font-weight="400" fill="#a8b3c7" dx="8">{html.escape(detail)}</tspan><tspan fill="#48F7C6" dx="8">↗</tspan></text>
+  <rect x="0.5" y="0.5" width="{width - 1}" height="{h - 1}" rx="{rx - 0.5}" fill="url(#bg_{uid})" stroke="url(#bd_{uid})"/>
+  <line x1="22" y1="1.25" x2="{width - 22}" y2="1.25" stroke="#ffffff" stroke-opacity="0.10" stroke-width="0.75"/>
+  <text x="{width / 2:.1f}" y="22.5" class="m" font-size="13" font-weight="700" fill="#f2f5fa" text-anchor="middle">{html.escape(label)}<tspan font-weight="400" fill="#9299ab" dx="8">{html.escape(detail)}</tspan><tspan fill="#48F7C6" dx="8">↗</tspan></text>
 </svg>
 """
 
 
-def render_athena_spotlight(stars: int, lg_b64: str) -> str:
+def render_athena_spotlight(stars: int) -> str:
     w, h = 1200, 148
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="athena: Deterministic Git and AST change intelligence engine and MCP server">
   <style>{FONT_CSS}</style>
   <defs>
 {STATIC_GRAD_DEF}
-{liquid_glass_defs("ath_py", 786, 56, 118, 36, 18, lg_b64, primary=False)}
-{liquid_glass_defs("ath_mcp", 916, 56, 116, 36, 18, lg_b64, primary=False)}
-{liquid_glass_defs("ath_cta", 1044, 56, 114, 36, 18, lg_b64, primary=True)}
+    <linearGradient id="ctaBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#181c28"/>
+      <stop offset="100%" stop-color="#10131b"/>
+    </linearGradient>
   </defs>
   <rect width="{w}" height="{h}" rx="20" fill="#0e0f14"/>
   <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="19.5" fill="none" stroke="#242733"/>
@@ -420,15 +320,15 @@ def render_athena_spotlight(stars: int, lg_b64: str) -> str:
   <text x="44" y="80" class="m" font-size="17" fill="#7c8294">aaryanrwt / <tspan class="s" font-size="28" font-weight="800" letter-spacing="-0.8" fill="#f4f6fa">athena</tspan></text>
   <text x="44" y="114" class="s" font-size="16" fill="#b6bac8">Deterministic Git &amp; AST change intelligence engine built as a native Model Context Protocol server.</text>
 
-{liquid_glass_body("ath_py", 786, 56, 118, 36, 18, primary=False)}
+  <rect x="786" y="56" width="118" height="36" rx="18" fill="#13151e" stroke="#272b3a"/>
   <circle cx="807" cy="74" r="4" fill="#4f8cc9"/>
-  <text x="819" y="78.5" class="m" font-size="12.5" font-weight="600" fill="#e2e8f4">Python</text>
+  <text x="819" y="78.5" class="m" font-size="12.5" font-weight="600" fill="#dde2ee">Python</text>
 
-{liquid_glass_body("ath_mcp", 916, 56, 116, 36, 18, primary=False)}
-  <text x="974" y="78.5" class="m" font-size="12.5" font-weight="600" fill="#b8c1d4" text-anchor="middle">AST · MCP</text>
+  <rect x="916" y="56" width="116" height="36" rx="18" fill="#13151e" stroke="#272b3a"/>
+  <text x="974" y="78.5" class="m" font-size="12.5" font-weight="600" fill="#a2a9bd" text-anchor="middle">AST · MCP</text>
 
-{liquid_glass_body("ath_cta", 1044, 56, 114, 36, 18, primary=True)}
-  <text x="1101" y="78.5" class="m" font-size="13" font-weight="700" fill="#f5f8fc" text-anchor="middle"><tspan fill="#48F7C6">★</tspan> {stars}  <tspan fill="#48F7C6">↗</tspan></text>
+  <rect x="1044" y="56" width="114" height="36" rx="18" fill="url(#ctaBg)" stroke="url(#staticAccent)" stroke-width="1.1"/>
+  <text x="1101" y="78.5" class="m" font-size="13" font-weight="700" fill="#f4f7fc" text-anchor="middle"><tspan fill="#48F7C6">★</tspan> {stars}  <tspan fill="#48F7C6">↗</tspan></text>
 </svg>
 """
 
@@ -701,15 +601,14 @@ def main() -> None:
     IMG_DIR.mkdir(parents=True, exist_ok=True)
     sg = load_sg_assets()
     icons = load_stack_icons()
-    lg_b64 = load_lg_map()
     data = fetch_github_data()
 
     files: dict[str, str] = {
         "hero.svg": render_split_hero(data, sg),
-        "chip-github.svg": render_contact_chip("lg_gh", 192, "GitHub", "@aaryanrwt", lg_b64),
-        "chip-x.svg": render_contact_chip("lg_x", 154, "X", "@aaryanrwt", lg_b64),
-        "chip-email.svg": render_contact_chip("lg_em", 258, "Email", "aaryan28rwt@gmail.com", lg_b64),
-        "proj-athena.svg": render_athena_spotlight(data["athena_stars"], lg_b64),
+        "chip-github.svg": render_contact_chip(188, "GitHub", "@aaryanrwt"),
+        "chip-x.svg": render_contact_chip(150, "X", "@aaryanrwt"),
+        "chip-email.svg": render_contact_chip(254, "Email", "aaryan28rwt@gmail.com"),
+        "proj-athena.svg": render_athena_spotlight(data["athena_stars"]),
         "heatmap.svg": render_heatmap(data, sg),
         "stack.svg": render_stack(sg, icons),
     }
