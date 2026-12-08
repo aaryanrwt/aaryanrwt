@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """
-Generate Aaryan Rawat's original Split-Hero Telemetry Console, Selected Systems
-Bento Grid and 6-Month Moving 3D ShaderGradient Contribution Heatmap.
+Generate Aaryan Rawat's unique GitHub profile SVGs:
+- Split-Hero Telemetry Console with a custom minimalist blinking geometric cat
+  emblem (nodding to his cat PFP with zero text) and live 3D ShaderGradient window
+- Minimal dark contact chips
+- Full-width flagship spotlight card for `athena`
+- 6-month daily numbered contribution heatmap powered by 3D ShaderGradient
 """
 
 from __future__ import annotations
@@ -31,55 +35,12 @@ STATIC_GRAD_DEF = """    <linearGradient id="staticAccent" x1="0%" y1="0%" x2="1
       <stop offset="100%" stop-color="#65A6FF"/>
     </linearGradient>"""
 
-FEATURED_PROJECTS = [
-    {
-        "slug": "athena",
-        "name": "athena",
-        "default_stars": 30,
-        "lang": "Python",
-        "lang_color": "#3572A5",
-        "tag": "AST & MCP Engine",
-        "line1": "Deterministic Git & AST change intelligence engine",
-        "line2": "built as a native Model Context Protocol server.",
-    },
-    {
-        "slug": "veyra",
-        "name": "Veyra",
-        "default_stars": 4,
-        "lang": "TypeScript",
-        "lang_color": "#3178C6",
-        "tag": "Agent Runtime",
-        "line1": "Open-source orchestration runtime coordinating",
-        "line2": "autonomous AI coding agents across workspaces.",
-    },
-    {
-        "slug": "kyrex",
-        "name": "kyrex",
-        "default_stars": 4,
-        "lang": "Python",
-        "lang_color": "#48F7C6",
-        "tag": "Environment OS",
-        "line1": "Unified operating layer for Python dependencies,",
-        "line2": "reproducible lockfiles and isolated environments.",
-    },
-    {
-        "slug": "rivox",
-        "name": "Rivox",
-        "default_stars": 3,
-        "lang": "Rust",
-        "lang_color": "#F74C00",
-        "tag": "Polyglot Builds",
-        "line1": "Universal build coordination engine unifying",
-        "line2": "Python (uv), Rust (cargo) and polyglot workspaces.",
-    },
-]
-
 
 def load_sg_assets() -> dict:
     return json.loads(ASSETS_JSON.read_text(encoding="utf-8"))
 
 
-def animated_style(sg: dict, include_card: bool = True, include_board: bool = False) -> str:
+def animated_style(sg: dict, include_card: bool = True, include_board: bool = False, include_cat: bool = False) -> str:
     frames = sg["frames"]
     css = FONT_CSS
     if include_card:
@@ -94,16 +55,30 @@ def animated_style(sg: dict, include_card: bool = True, include_board: bool = Fa
             f"    @keyframes sgBoard {{ from {{ transform: translateY(0); }} to {{ transform: translateY(-{board_strip_h}px); }} }}\n"
             f"    .sg-board {{ animation: sgBoard 3.2s steps({frames}) infinite; }}\n"
         )
-    css += (
-        "    @keyframes pulse { 0%, 100% { opacity: 0.95; } 50% { opacity: 0.30; } }\n"
-        "    .pulse { animation: pulse 2.4s ease-in-out infinite; }\n  "
-    )
-    return css
+    if include_cat:
+        css += (
+            "    @keyframes catBlink {\n"
+            "      0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1); }\n"
+            "      46%, 94% { transform: scaleY(0.08); }\n"
+            "    }\n"
+            "    @keyframes tailSway {\n"
+            "      0%, 100% { transform: rotate(0deg); }\n"
+            "      50% { transform: rotate(5deg); }\n"
+            "    }\n"
+            "    @keyframes earTwitch {\n"
+            "      0%, 86%, 92%, 100% { transform: rotate(0deg); }\n"
+            "      89% { transform: rotate(-4deg); }\n"
+            "    }\n"
+            "    .cat-eyes { transform-box: fill-box; transform-origin: center; animation: catBlink 5.2s ease-in-out infinite; }\n"
+            "    .cat-tail { transform-box: fill-box; transform-origin: 15% 85%; animation: tailSway 3.6s ease-in-out infinite; }\n"
+            "    .cat-ear-r { transform-box: fill-box; transform-origin: bottom left; animation: earTwitch 6.4s ease-in-out infinite; }\n"
+        )
+    return css + "  "
 
 
 def http_get(url: str, token: str | None = None) -> str:
     headers = {
-        "User-Agent": "aaryanrwt-profile-generator/2.0",
+        "User-Agent": "aaryanrwt-profile-generator/2.1",
         "Accept": "application/vnd.github+json, text/html",
     }
     if token:
@@ -138,7 +113,7 @@ def fetch_graphql_contributions(username: str, token: str) -> tuple[int, list[tu
         headers={
             "Authorization": f"Bearer {token}",
             "Content-Type": "application/json",
-            "User-Agent": "aaryanrwt-profile-generator/2.0",
+            "User-Agent": "aaryanrwt-profile-generator/2.1",
         },
         method="POST",
     )
@@ -208,7 +183,7 @@ def fetch_github_data() -> dict:
         "followers": followers,
         "public_repos": public_repos,
         "total_stars": total_stars,
-        "repo_stars_map": repo_stars_map,
+        "athena_stars": repo_stars_map.get("athena", 30),
         "total_year": total_year,
         "best_month_cnt": best_month_cnt,
         "best_month_short": best_month_short,
@@ -222,22 +197,26 @@ def fetch_github_data() -> dict:
 
 def render_split_hero(data: dict, sg: dict) -> str:
     """
-    Original Asymmetric Split-Stage Architectural Header + Live Moving 3D ShaderGradient
-    Telemetry Console (completely distinct from iberezh's shield/boxed-name/3-card layout).
+    Signature Split-Stage Hero + Custom Animated Cyber-Cat Emblem (matching cat PFP
+    with zero text) + Live Moving 3D ShaderGradient Telemetry Console.
     """
     cw, ch, csh = sg["card"]["w"], sg["card"]["h"], sg["card"]["strip_h"]
     cb64 = sg["card"]["webp_b64"]
-    win_x, win_y, win_w, win_h = 744, 46, 408, 136
+    win_x, win_y, win_w, win_h = 744, 42, 408, 136
     sx = win_w / cw
     sy = win_h / ch
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 332" width="1200" height="332" role="img" aria-label="Aaryan Rawat. I work for my girlfriend.">
-  <style>{animated_style(sg, include_card=True, include_board=False)}</style>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 324" width="1200" height="324" role="img" aria-label="Aaryan Rawat — I work for my girlfriend">
+  <style>{animated_style(sg, include_card=True, include_board=False, include_cat=True)}</style>
   <defs>
     <pattern id="archGrid" width="32" height="32" patternUnits="userSpaceOnUse">
       <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#161821" stroke-width="1"/>
     </pattern>
 {STATIC_GRAD_DEF}
+    <radialGradient id="catGlow" cx="50%" cy="48%" r="54%">
+      <stop offset="0%" stop-color="#33E2F8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0d0e13" stop-opacity="0"/>
+    </radialGradient>
     <image id="sgCardImg" width="{cw}" height="{csh}" preserveAspectRatio="none" href="data:image/webp;base64,{cb64}"/>
     <clipPath id="cpLiveWin">
       <rect x="{win_x}" y="{win_y}" width="{win_w}" height="{win_h}" rx="12"/>
@@ -245,40 +224,91 @@ def render_split_hero(data: dict, sg: dict) -> str:
   </defs>
 
   <!-- Architectural Obsidian Split Canvas -->
-  <rect width="1200" height="332" rx="22" fill="#0d0e13"/>
-  <rect width="1200" height="332" rx="22" fill="url(#archGrid)"/>
-  <rect x="0.5" y="0.5" width="1199" height="331" rx="21.5" fill="none" stroke="#252733"/>
+  <rect width="1200" height="324" rx="22" fill="#0d0e13"/>
+  <rect width="1200" height="324" rx="22" fill="url(#archGrid)"/>
+  <rect x="0.5" y="0.5" width="1199" height="323" rx="21.5" fill="none" stroke="#252733"/>
 
-  <!-- Left Editorial Identity Stage -->
-  <circle cx="58" cy="56" r="8" fill="#48F7C6" opacity="0.18" class="pulse"/>
-  <circle cx="58" cy="56" r="3.8" fill="#48F7C6"/>
-  <text x="75" y="60" class="m" font-size="12.5" font-weight="600" letter-spacing="1.6" fill="#8b90a0">AARYAN RAWAT  //  AI &amp; SYSTEMS</text>
+  <!-- Custom Minimalist Blinking Geometric Cat Emblem (Visual nod to cat PFP, zero text) -->
+  <g transform="translate(48, 48)">
+    <rect width="120" height="120" rx="28" fill="#12141d" stroke="#262a38" stroke-width="1.2"/>
+    <rect x="24" y="0.5" width="72" height="1.5" rx="0.75" fill="url(#staticAccent)" opacity="0.8"/>
+    <circle cx="60" cy="62" r="52" fill="url(#catGlow)"/>
 
-  <text x="52" y="138" class="s" font-size="66" font-weight="800" letter-spacing="-2.4" fill="#f4f6fa">Aaryan Rawat<tspan fill="url(#staticAccent)">.</tspan></text>
+    <!-- Gently swaying curled cat tail -->
+    <path class="cat-tail" d="M 86 96 C 103 95, 108 81, 101 72 C 97 67, 91 71, 94 77" fill="none" stroke="url(#staticAccent)" stroke-width="3.2" stroke-linecap="round"/>
 
-  <!-- Signature Deadpan Quote with Mint-Cyan Accent Bar -->
-  <rect x="54" y="166" width="3.5" height="32" rx="1.75" fill="url(#staticAccent)"/>
-  <text x="72" y="191" class="s" font-size="25" font-weight="600" letter-spacing="-0.3" fill="#e2e5ef">I work for my girlfriend.</text>
+    <!-- Pointed feline ears (right ear subtly twitches) -->
+    <path d="M 28 54 L 24 24 L 48 38 Z" fill="#191c28" stroke="#dfe4f2" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M 30 48 L 28 30 L 43 39 Z" fill="#48F7C6" fill-opacity="0.22"/>
+
+    <g class="cat-ear-r">
+      <path d="M 92 54 L 96 24 L 72 38 Z" fill="#191c28" stroke="#dfe4f2" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M 90 48 L 92 30 L 77 39 Z" fill="#33E2F8" fill-opacity="0.22"/>
+    </g>
+
+    <!-- Round chubby-cheeked kitten head silhouette -->
+    <path d="M 25 63 C 25 42, 40 34, 60 34 C 80 34, 95 42, 95 63 C 95 83, 81 95, 60 95 C 39 95, 25 83, 25 63 Z" fill="#181b26" stroke="#e4e8f4" stroke-width="2"/>
+
+    <!-- Subtle tabby forehead stripes (matching grey tabby kitten PFP) -->
+    <path d="M 54 39 L 55 46 M 60 38 L 60 47 M 66 39 L 65 46" stroke="#5b6278" stroke-width="1.8" stroke-linecap="round"/>
+
+    <!-- Blinking Mint-Cyan Glowing Cat Eyes (native SMIL ry animation works inside <img>) -->
+    <g>
+      <ellipse cx="45" cy="62" rx="7.2" ry="6.2" fill="url(#staticAccent)">
+        <animate attributeName="ry" values="6.2;6.2;0.5;6.2;6.2" keyTimes="0;0.88;0.92;0.96;1" dur="4.5s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="45" cy="62" rx="2.1" ry="4.6" fill="#071015">
+        <animate attributeName="ry" values="4.6;4.6;0.3;4.6;4.6" keyTimes="0;0.88;0.92;0.96;1" dur="4.5s" repeatCount="indefinite"/>
+      </ellipse>
+      <circle cx="42.5" cy="59.8" r="1.3" fill="#ffffff" opacity="0.9">
+        <animate attributeName="opacity" values="0.9;0.9;0;0.9;0.9" keyTimes="0;0.88;0.92;0.96;1" dur="4.5s" repeatCount="indefinite"/>
+      </circle>
+
+      <ellipse cx="75" cy="62" rx="7.2" ry="6.2" fill="url(#staticAccent)">
+        <animate attributeName="ry" values="6.2;6.2;0.5;6.2;6.2" keyTimes="0;0.88;0.92;0.96;1" dur="4.5s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="75" cy="62" rx="2.1" ry="4.6" fill="#071015">
+        <animate attributeName="ry" values="4.6;4.6;0.3;4.6;4.6" keyTimes="0;0.88;0.92;0.96;1" dur="4.5s" repeatCount="indefinite"/>
+      </ellipse>
+      <circle cx="72.5" cy="59.8" r="1.3" fill="#ffffff" opacity="0.9">
+        <animate attributeName="opacity" values="0.9;0.9;0;0.9;0.9" keyTimes="0;0.88;0.92;0.96;1" dur="4.5s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- Minimal nose & mouth curve -->
+    <path d="M 57.5 72 L 62.5 72 L 60 75.2 Z" fill="#48F7C6"/>
+    <path d="M 60 75.2 C 57 78.5, 53 78.2, 51.5 76.2 M 60 75.2 C 63 78.5, 67 78.2, 68.5 76.2" fill="none" stroke="#9aa1b5" stroke-width="1.6" stroke-linecap="round"/>
+
+    <!-- Fine geometric whiskers -->
+    <path d="M 15 64 L 29 66 M 14 71 L 29 71 M 105 64 L 91 66 M 106 71 L 91 71" stroke="#687089" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Clean Name (no eyebrow above, no period after name) -->
+  <text x="192" y="106" class="s" font-size="60" font-weight="800" letter-spacing="-2.1" fill="#f4f6fa">Aaryan Rawat</text>
+
+  <!-- Signature Deadpan Line -->
+  <rect x="194" y="132" width="3.5" height="30" rx="1.75" fill="url(#staticAccent)"/>
+  <text x="211" y="155" class="s" font-size="24" font-weight="600" letter-spacing="-0.3" fill="#e2e5ef">I work for my girlfriend</text>
 
   <!-- Architectural Metadata Spec Strip -->
-  <line x1="52" y1="236" x2="692" y2="236" stroke="#222430"/>
+  <line x1="48" y1="226" x2="692" y2="226" stroke="#222430"/>
 
-  <text x="52" y="261" class="m" font-size="11" font-weight="600" letter-spacing="1.1" fill="#6d7282">CORE LANGUAGES</text>
-  <text x="52" y="285" class="m" font-size="14" font-weight="700" fill="#e4e7f0">Python · Rust · Go</text>
+  <text x="48" y="253" class="m" font-size="11" font-weight="600" letter-spacing="1.1" fill="#6d7282">CORE LANGUAGES</text>
+  <text x="48" y="277" class="m" font-size="14" font-weight="700" fill="#e4e7f0">Python · Rust · Go</text>
 
-  <line x1="264" y1="248" x2="264" y2="292" stroke="#222430"/>
-  <text x="284" y="261" class="m" font-size="11" font-weight="600" letter-spacing="1.1" fill="#6d7282">SPECIALIZATION</text>
-  <text x="284" y="285" class="m" font-size="14" font-weight="700" fill="#e4e7f0">AI Agents &amp; ML Infra</text>
+  <line x1="262" y1="240" x2="262" y2="284" stroke="#222430"/>
+  <text x="282" y="253" class="m" font-size="11" font-weight="600" letter-spacing="1.1" fill="#6d7282">SPECIALIZATION</text>
+  <text x="282" y="277" class="m" font-size="14" font-weight="700" fill="#e4e7f0">AI Agents &amp; ML Infra</text>
 
-  <line x1="514" y1="248" x2="514" y2="292" stroke="#222430"/>
-  <text x="534" y="261" class="m" font-size="11" font-weight="600" letter-spacing="1.1" fill="#6d7282">OPEN SOURCE</text>
-  <text x="534" y="285" class="m" font-size="14" font-weight="700" fill="#48F7C6">{data['public_repos']} Public Repos</text>
+  <line x1="512" y1="240" x2="512" y2="284" stroke="#222430"/>
+  <text x="532" y="253" class="m" font-size="11" font-weight="600" letter-spacing="1.1" fill="#6d7282">OPEN SOURCE</text>
+  <text x="532" y="277" class="m" font-size="14" font-weight="700" fill="#48F7C6">{data['public_repos']} Public Repos</text>
 
   <!-- Vertical Split Divider -->
-  <line x1="716" y1="34" x2="716" y2="298" stroke="#1f212c"/>
+  <line x1="716" y1="30" x2="716" y2="294" stroke="#1f212c"/>
 
   <!-- Right Integrated Telemetry Console -->
-  <rect x="732" y="34" width="432" height="264" rx="16" fill="#12131a" stroke="#252836"/>
+  <rect x="732" y="30" width="432" height="264" rx="16" fill="#12131a" stroke="#252836"/>
 
   <!-- Live Moving 3D ShaderGradient Telemetry Window -->
   <g clip-path="url(#cpLiveWin)">
@@ -286,25 +316,25 @@ def render_split_hero(data: dict, sg: dict) -> str:
       <use href="#sgCardImg" class="sg-card"/>
     </g>
   </g>
-  <text x="1134" y="68" class="m" font-size="11" font-weight="700" letter-spacing="0.8" fill="#0d2830" text-anchor="end">SYNCED · {html.escape(data['updated_label'].upper())}</text>
-  <text x="766" y="130" class="s" font-size="58" font-weight="800" letter-spacing="-2.2" fill="#071015">{data['total_year']:,}</text>
-  <text x="768" y="158" class="m" font-size="13.5" font-weight="700" fill="#0d262e">contributions in the last year</text>
+  <text x="1134" y="64" class="m" font-size="11" font-weight="700" letter-spacing="0.8" fill="#0d2830" text-anchor="end">SYNCED · {html.escape(data['updated_label'].upper())}</text>
+  <text x="766" y="126" class="s" font-size="58" font-weight="800" letter-spacing="-2.2" fill="#071015">{data['total_year']:,}</text>
+  <text x="768" y="154" class="m" font-size="13.5" font-weight="700" fill="#0d262e">contributions in the last year</text>
 
   <!-- Compact 3-Column Telemetry Readout -->
-  <rect x="744" y="194" width="128" height="92" rx="11" fill="#0d0e14" stroke="#222430"/>
-  <text x="760" y="232" class="s" font-size="28" font-weight="800" letter-spacing="-1" fill="#f4f6fa">{data['best_month_cnt']:,}</text>
-  <text x="760" y="254" class="m" font-size="11.5" fill="#858a99">peak month</text>
-  <text x="760" y="272" class="m" font-size="11.5" font-weight="600" fill="#c5c9d6">{html.escape(data['best_month_short'])}</text>
+  <rect x="744" y="190" width="128" height="92" rx="11" fill="#0d0e14" stroke="#222430"/>
+  <text x="760" y="228" class="s" font-size="28" font-weight="800" letter-spacing="-1" fill="#f4f6fa">{data['best_month_cnt']:,}</text>
+  <text x="760" y="250" class="m" font-size="11.5" fill="#858a99">peak month</text>
+  <text x="760" y="268" class="m" font-size="11.5" font-weight="600" fill="#c5c9d6">{html.escape(data['best_month_short'])}</text>
 
-  <rect x="884" y="194" width="128" height="92" rx="11" fill="#0d0e14" stroke="#222430"/>
-  <text x="900" y="232" class="s" font-size="28" font-weight="800" letter-spacing="-1" fill="#f4f6fa">{data['best_day_cnt']:,}</text>
-  <text x="900" y="254" class="m" font-size="11.5" fill="#858a99">day record</text>
-  <text x="900" y="272" class="m" font-size="11.5" font-weight="600" fill="#c5c9d6">{html.escape(data['best_day_short'])}</text>
+  <rect x="884" y="190" width="128" height="92" rx="11" fill="#0d0e14" stroke="#222430"/>
+  <text x="900" y="228" class="s" font-size="28" font-weight="800" letter-spacing="-1" fill="#f4f6fa">{data['best_day_cnt']:,}</text>
+  <text x="900" y="250" class="m" font-size="11.5" fill="#858a99">day record</text>
+  <text x="900" y="268" class="m" font-size="11.5" font-weight="600" fill="#c5c9d6">{html.escape(data['best_day_short'])}</text>
 
-  <rect x="1024" y="194" width="128" height="92" rx="11" fill="#0d0e14" stroke="#222430"/>
-  <text x="1040" y="232" class="s" font-size="28" font-weight="800" letter-spacing="-1" fill="url(#staticAccent)">{data['total_stars']} ★</text>
-  <text x="1040" y="254" class="m" font-size="11.5" fill="#858a99">earned stars</text>
-  <text x="1040" y="272" class="m" font-size="11.5" font-weight="600" fill="#c5c9d6">{data['followers']} followers</text>
+  <rect x="1024" y="190" width="128" height="92" rx="11" fill="#0d0e14" stroke="#222430"/>
+  <text x="1040" y="228" class="s" font-size="28" font-weight="800" letter-spacing="-1" fill="url(#staticAccent)">{data['total_stars']} ★</text>
+  <text x="1040" y="250" class="m" font-size="11.5" fill="#858a99">earned stars</text>
+  <text x="1040" y="268" class="m" font-size="11.5" font-weight="600" fill="#c5c9d6">{data['followers']} followers</text>
 </svg>
 """
 
@@ -319,37 +349,35 @@ def render_contact_chip(width: int, label: str, detail: str, accent_dot: str) ->
 """
 
 
-def render_project_card(proj: dict, stars: int) -> str:
-    w, h = 588, 174
-    name = html.escape(proj["name"])
-    tag = html.escape(proj["tag"])
-    l1 = html.escape(proj["line1"])
-    l2 = html.escape(proj["line2"])
-    lang = html.escape(proj["lang"])
-    lcol = proj["lang_color"]
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{name}: {l1} {l2}">
+def render_athena_spotlight(stars: int) -> str:
+    """Full-width signature spotlight banner for Aaryan's sole featured repo: athena."""
+    w, h = 1200, 148
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="athena: Deterministic Git and AST change intelligence engine and MCP server">
   <style>{FONT_CSS}</style>
   <defs>
 {STATIC_GRAD_DEF}
   </defs>
-  <rect width="{w}" height="{h}" rx="18" fill="#0e0f14"/>
-  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="17.5" fill="none" stroke="#242733"/>
-  <rect x="28" y="0.5" width="96" height="1.5" rx="0.75" fill="{lcol}" opacity="0.85"/>
+  <rect width="{w}" height="{h}" rx="20" fill="#0e0f14"/>
+  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="19.5" fill="none" stroke="#242733"/>
+  <rect x="0.5" y="34" width="3" height="80" rx="1.5" fill="url(#staticAccent)"/>
 
-  <!-- Repo Title + Star Pill -->
-  <text x="28" y="42" class="m" font-size="14" fill="#777c8c">aaryanrwt / <tspan class="s" font-size="21" font-weight="800" letter-spacing="-0.5" fill="#f4f6fa">{name}</tspan></text>
+  <!-- Left Title & Description -->
+  <text x="44" y="42" class="m" font-size="11" font-weight="700" letter-spacing="1.4" fill="#48F7C6">FEATURED SYSTEM<tspan fill="#6d7282" dx="10">//  MODEL CONTEXT PROTOCOL</tspan></text>
 
-  <rect x="468" y="20" width="92" height="28" rx="14" fill="#151720" stroke="#282b3a"/>
-  <text x="514" y="38.5" class="m" font-size="12.5" font-weight="700" fill="#e6e9f2" text-anchor="middle"><tspan fill="#48F7C6">★</tspan> {stars}  <tspan fill="#777c8c">↗</tspan></text>
+  <text x="44" y="80" class="m" font-size="17" fill="#7c8294">aaryanrwt / <tspan class="s" font-size="28" font-weight="800" letter-spacing="-0.8" fill="#f4f6fa">athena</tspan></text>
 
-  <!-- Crisp Engineering Description -->
-  <text x="28" y="78" class="s" font-size="15.5" fill="#b6bac8">{l1}</text>
-  <text x="28" y="101" class="s" font-size="15.5" fill="#b6bac8">{l2}</text>
+  <text x="44" y="114" class="s" font-size="16" fill="#b6bac8">Deterministic Git &amp; AST change intelligence engine built as a native Model Context Protocol server.</text>
 
-  <!-- Bottom Language & Domain Tag Bar -->
-  <circle cx="34" cy="140" r="4.5" fill="{lcol}"/>
-  <text x="47" y="144.5" class="m" font-size="12.5" font-weight="600" fill="#d8dce8">{lang}<tspan font-weight="400" fill="#7c8192" dx="10">·  {tag}</tspan></text>
+  <!-- Right Architecture Tags & Live Star Pill -->
+  <rect x="786" y="56" width="118" height="34" rx="17" fill="#14161f" stroke="#262938"/>
+  <circle cx="806" cy="73" r="4.2" fill="#3572A5"/>
+  <text x="818" y="77.5" class="m" font-size="12.5" font-weight="600" fill="#d8dce8">Python</text>
+
+  <rect x="916" y="56" width="116" height="34" rx="17" fill="#14161f" stroke="#262938"/>
+  <text x="974" y="77.5" class="m" font-size="12.5" font-weight="600" fill="#9ea4b8" text-anchor="middle">AST · MCP</text>
+
+  <rect x="1044" y="56" width="112" height="34" rx="17" fill="#141822" stroke="url(#staticAccent)" stroke-width="1.2"/>
+  <text x="1100" y="77.5" class="m" font-size="13" font-weight="700" fill="#f4f6fa" text-anchor="middle"><tspan fill="#48F7C6">★</tspan> {stars}  <tspan fill="#48F7C6">↗</tspan></text>
 </svg>
 """
 
@@ -534,12 +562,9 @@ def main() -> None:
         "chip-github.svg": render_contact_chip(202, "GitHub", "@aaryanrwt", "#48F7C6"),
         "chip-x.svg": render_contact_chip(166, "X", "@aaryanrwt", "#33E2F8"),
         "chip-email.svg": render_contact_chip(268, "Email", "aaryan28rwt@gmail.com", "#65A6FF"),
+        "proj-athena.svg": render_athena_spotlight(data["athena_stars"]),
         "heatmap.svg": render_heatmap(data, sg),
     }
-
-    for proj in FEATURED_PROJECTS:
-        stars = data["repo_stars_map"].get(proj["name"].lower(), proj["default_stars"])
-        files[f"proj-{proj['slug']}.svg"] = render_project_card(proj, stars)
 
     for name, content in files.items():
         out = IMG_DIR / name

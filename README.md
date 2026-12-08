@@ -1,4 +1,4 @@
-<a href="https://github.com/aaryanrwt"><img src="img/hero.svg" width="100%" alt="Aaryan Rawat — I work for my girlfriend." /></a>
+<a href="https://github.com/aaryanrwt"><img src="img/hero.svg" width="100%" alt="Aaryan Rawat — I work for my girlfriend" /></a>
 
 <p align="center">
   <a href="https://github.com/aaryanrwt"><img src="img/chip-github.svg" height="34" alt="GitHub @aaryanrwt" /></a>&nbsp;&nbsp;
@@ -6,14 +6,7 @@
   <a href="mailto:aaryan28rwt@gmail.com"><img src="img/chip-email.svg" height="34" alt="Email aaryan28rwt@gmail.com" /></a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/aaryanrwt/athena"><img src="img/proj-athena.svg" width="49%" alt="athena — Deterministic Git & AST change intelligence engine and MCP server" /></a>
-  <a href="https://github.com/aaryanrwt/Veyra"><img src="img/proj-veyra.svg" width="49%" alt="Veyra — Open-source orchestration runtime for AI coding agents" /></a>
-</p>
-<p align="center">
-  <a href="https://github.com/aaryanrwt/kyrex"><img src="img/proj-kyrex.svg" width="49%" alt="kyrex — Operating layer for Python dependencies and isolated environments" /></a>
-  <a href="https://github.com/aaryanrwt/Rivox"><img src="img/proj-rivox.svg" width="49%" alt="Rivox — Universal polyglot build coordination engine" /></a>
-</p>
+<a href="https://github.com/aaryanrwt/athena"><img src="img/proj-athena.svg" width="100%" alt="athena — Deterministic Git & AST change intelligence engine and MCP server" /></a>
 
 <img src="img/heatmap.svg" width="100%" alt="Contributions per day over the last 6 months" />
 
