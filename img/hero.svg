@@ -58,8 +58,8 @@
       <use href="#sgCardImg" class="sg-card"/>
     </g>
   </g>
-  <text x="1134" y="64" class="m" font-size="11" font-weight="700" letter-spacing="0.8" fill="#0d2830" text-anchor="end">SYNCED · 8 DEC 2026</text>
-  <text x="766" y="126" class="s" font-size="58" font-weight="800" letter-spacing="-2.2" fill="#071015">737</text>
+  <text x="1134" y="64" class="m" font-size="11" font-weight="700" letter-spacing="0.8" fill="#0d2830" text-anchor="end">SYNCED · 9 DEC 2026</text>
+  <text x="766" y="126" class="s" font-size="58" font-weight="800" letter-spacing="-2.2" fill="#071015">744</text>
   <text x="768" y="154" class="m" font-size="13.5" font-weight="700" fill="#0d262e">contributions in the last year</text>
 
   <!-- Compact 3-Column Telemetry Readout -->
@@ -76,5 +76,5 @@
   <rect x="1024" y="190" width="128" height="92" rx="11" fill="#0d0e14" stroke="#222430"/>
   <text x="1040" y="228" class="s" font-size="28" font-weight="800" letter-spacing="-1" fill="url(#staticAccent)">83 ★</text>
   <text x="1040" y="250" class="m" font-size="11.5" fill="#858a99">earned stars</text>
-  <text x="1040" y="268" class="m" font-size="11.5" font-weight="600" fill="#c5c9d6">10 followers</text>
+  <text x="1040" y="268" class="m" font-size="11.5" font-weight="600" fill="#c5c9d6">11 followers</text>
 </svg>

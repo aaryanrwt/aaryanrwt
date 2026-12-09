@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 490" width="1200" height="490" role="img" aria-label="733 contributions in the last 6 months shown per day.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 490" width="1200" height="490" role="img" aria-label="740 contributions in the last 6 months shown per day.">
   <style>
     .s { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
     .m { font-family: 'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace; }
@@ -36,9 +36,9 @@
       <rect x="294.8" y="292.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.48"/>
       <rect x="294.8" y="374.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.80"/>
       <rect x="335.8" y="169.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.26"/>
-      <rect x="335.8" y="374.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.80"/>
+      <rect x="335.8" y="374.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.48"/>
       <rect x="376.8" y="128.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.26"/>
-      <rect x="376.8" y="169.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.80"/>
+      <rect x="376.8" y="169.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.48"/>
       <rect x="376.8" y="210.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.80"/>
       <rect x="376.8" y="251.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.80"/>
       <rect x="376.8" y="292.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.26"/>
@@ -48,7 +48,7 @@
       <rect x="458.8" y="210.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.98"/>
       <rect x="458.8" y="251.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.26"/>
       <rect x="499.8" y="169.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.26"/>
-      <rect x="499.8" y="251.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.80"/>
+      <rect x="499.8" y="251.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.48"/>
       <rect x="540.8" y="169.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.80"/>
       <rect x="540.8" y="333.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.26"/>
       <rect x="540.8" y="374.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.26"/>
@@ -61,7 +61,7 @@
       <rect x="745.8" y="210.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.26"/>
       <rect x="745.8" y="251.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.26"/>
       <rect x="745.8" y="292.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.26"/>
-      <rect x="745.8" y="333.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.80"/>
+      <rect x="745.8" y="333.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.48"/>
       <rect x="745.8" y="374.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.26"/>
       <rect x="786.8" y="128.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.98"/>
       <rect x="786.8" y="169.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.26"/>
@@ -109,7 +109,7 @@
       <rect x="1032.8" y="169.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.98"/>
       <rect x="1032.8" y="210.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.98"/>
       <rect x="1032.8" y="251.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.48"/>
-      <rect x="1032.8" y="292.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.80"/>
+      <rect x="1032.8" y="292.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.48"/>
       <rect x="1032.8" y="333.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.26"/>
       <rect x="1032.8" y="374.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.26"/>
       <rect x="1073.8" y="128.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.48"/>
@@ -122,6 +122,7 @@
       <rect x="1114.8" y="128.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.26"/>
       <rect x="1114.8" y="169.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.26"/>
       <rect x="1114.8" y="210.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.98"/>
+      <rect x="1114.8" y="251.0" width="36.5" height="36.5" rx="7" fill="#ffffff" fill-opacity="0.48"/>
     </mask>
     <mask id="legMask" maskUnits="userSpaceOnUse" x="990" y="435" width="130" height="30">
       <rect x="1024.0" y="442" width="15" height="15" rx="3.5" fill="#ffffff" fill-opacity="0.26"/>
@@ -136,7 +137,7 @@
   <rect x="0.5" y="0.5" width="1199" height="489" rx="21.5" fill="none" stroke="#26262f"/>
   <rect x="80" y="0.5" width="1040" height="1.5" rx="1" fill="url(#staticAccent)" opacity="0.72"/>
 
-  <text x="48" y="70" class="s" font-size="31" font-weight="800" letter-spacing="-0.8" fill="#f1f1ec"><tspan fill="url(#staticAccent)">733</tspan><tspan font-size="26" font-weight="700" dx="10">contributions in the last 6 months</tspan></text>
+  <text x="48" y="70" class="s" font-size="31" font-weight="800" letter-spacing="-0.8" fill="#f1f1ec"><tspan fill="url(#staticAccent)">740</tspan><tspan font-size="26" font-weight="700" dx="10">contributions in the last 6 months</tspan></text>
 
   <text x="48.8" y="112" class="m" font-size="14" fill="#9d9da8">Jun</text>
   <text x="171.8" y="112" class="m" font-size="14" fill="#9d9da8">Jul</text>
@@ -330,6 +331,7 @@
   <rect x="1114.8" y="128.0" width="36.5" height="36.5" rx="7" fill="#17171d"/>
   <rect x="1114.8" y="169.0" width="36.5" height="36.5" rx="7" fill="#17171d"/>
   <rect x="1114.8" y="210.0" width="36.5" height="36.5" rx="7" fill="#17171d"/>
+  <rect x="1114.8" y="251.0" width="36.5" height="36.5" rx="7" fill="#17171d"/>
 
   <g mask="url(#heatMask)">
     <g transform="translate(46,125) scale(1.982143,1.959459)">
@@ -354,9 +356,9 @@
   <text x="313.0" y="314.8" class="m" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
   <text x="313.0" y="396.8" class="m" font-size="12.5" font-weight="800" fill="#071015" text-anchor="middle">9</text>
   <text x="354.0" y="191.8" class="m" font-size="12.5" font-weight="600" fill="#e8f6f5" text-anchor="middle">5</text>
-  <text x="354.0" y="396.8" class="m" font-size="12.5" font-weight="800" fill="#071015" text-anchor="middle">7</text>
+  <text x="354.0" y="396.8" class="m" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">7</text>
   <text x="395.0" y="150.8" class="m" font-size="12.5" font-weight="600" fill="#e8f6f5" text-anchor="middle">1</text>
-  <text x="395.0" y="191.8" class="m" font-size="12.5" font-weight="800" fill="#071015" text-anchor="middle">7</text>
+  <text x="395.0" y="191.8" class="m" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">7</text>
   <text x="395.0" y="232.8" class="m" font-size="12.5" font-weight="800" fill="#071015" text-anchor="middle">9</text>
   <text x="395.0" y="273.8" class="m" font-size="12.5" font-weight="800" fill="#071015" text-anchor="middle">8</text>
   <text x="395.0" y="314.8" class="m" font-size="12.5" font-weight="600" fill="#e8f6f5" text-anchor="middle">2</text>
@@ -366,7 +368,7 @@
   <text x="477.0" y="232.8" class="m" font-size="12.5" font-weight="800" fill="#071015" text-anchor="middle">22</text>
   <text x="477.0" y="273.8" class="m" font-size="12.5" font-weight="600" fill="#e8f6f5" text-anchor="middle">1</text>
   <text x="518.0" y="191.8" class="m" font-size="12.5" font-weight="600" fill="#e8f6f5" text-anchor="middle">4</text>
-  <text x="518.0" y="273.8" class="m" font-size="12.5" font-weight="800" fill="#071015" text-anchor="middle">7</text>
+  <text x="518.0" y="273.8" class="m" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">7</text>
   <text x="559.0" y="191.8" class="m" font-size="12.5" font-weight="800" fill="#071015" text-anchor="middle">8</text>
   <text x="559.0" y="355.8" class="m" font-size="12.5" font-weight="600" fill="#e8f6f5" text-anchor="middle">2</text>
   <text x="559.0" y="396.8" class="m" font-size="12.5" font-weight="600" fill="#e8f6f5" text-anchor="middle">3</text>
@@ -379,7 +381,7 @@
   <text x="764.0" y="232.8" class="m" font-size="12.5" font-weight="600" fill="#e8f6f5" text-anchor="middle">5</text>
   <text x="764.0" y="273.8" class="m" font-size="12.5" font-weight="600" fill="#e8f6f5" text-anchor="middle">5</text>
   <text x="764.0" y="314.8" class="m" font-size="12.5" font-weight="600" fill="#e8f6f5" text-anchor="middle">5</text>
-  <text x="764.0" y="355.8" class="m" font-size="12.5" font-weight="800" fill="#071015" text-anchor="middle">7</text>
+  <text x="764.0" y="355.8" class="m" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">7</text>
   <text x="764.0" y="396.8" class="m" font-size="12.5" font-weight="600" fill="#e8f6f5" text-anchor="middle">5</text>
   <text x="805.0" y="150.8" class="m" font-size="12.5" font-weight="800" fill="#071015" text-anchor="middle">12</text>
   <text x="805.0" y="191.8" class="m" font-size="12.5" font-weight="600" fill="#e8f6f5" text-anchor="middle">5</text>
@@ -427,7 +429,7 @@
   <text x="1051.0" y="191.8" class="m" font-size="12.5" font-weight="800" fill="#071015" text-anchor="middle">17</text>
   <text x="1051.0" y="232.8" class="m" font-size="12.5" font-weight="800" fill="#071015" text-anchor="middle">18</text>
   <text x="1051.0" y="273.8" class="m" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
-  <text x="1051.0" y="314.8" class="m" font-size="12.5" font-weight="800" fill="#071015" text-anchor="middle">7</text>
+  <text x="1051.0" y="314.8" class="m" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">7</text>
   <text x="1051.0" y="355.8" class="m" font-size="12.5" font-weight="600" fill="#e8f6f5" text-anchor="middle">5</text>
   <text x="1051.0" y="396.8" class="m" font-size="12.5" font-weight="600" fill="#e8f6f5" text-anchor="middle">5</text>
   <text x="1092.0" y="150.8" class="m" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
@@ -440,6 +442,7 @@
   <text x="1133.0" y="150.8" class="m" font-size="12.5" font-weight="600" fill="#e8f6f5" text-anchor="middle">5</text>
   <text x="1133.0" y="191.8" class="m" font-size="12.5" font-weight="600" fill="#e8f6f5" text-anchor="middle">5</text>
   <text x="1133.0" y="232.8" class="m" font-size="12.5" font-weight="800" fill="#071015" text-anchor="middle">12</text>
+  <text x="1133.0" y="273.8" class="m" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">7</text>
 
   <text x="48" y="454" class="m" font-size="13.5" fill="#7f7f8a">contributions per day</text>
   <text x="994" y="454" class="m" font-size="13.5" fill="#7f7f8a" text-anchor="end">less</text>
