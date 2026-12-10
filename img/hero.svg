@@ -58,8 +58,8 @@
       <use href="#sgCardImg" class="sg-card"/>
     </g>
   </g>
-  <text x="1134" y="64" class="m" font-size="11" font-weight="700" letter-spacing="0.8" fill="#0d2830" text-anchor="end">SYNCED · 9 DEC 2026</text>
-  <text x="766" y="126" class="s" font-size="58" font-weight="800" letter-spacing="-2.2" fill="#071015">744</text>
+  <text x="1134" y="64" class="m" font-size="11" font-weight="700" letter-spacing="0.8" fill="#0d2830" text-anchor="end">SYNCED · 10 DEC 2026</text>
+  <text x="766" y="126" class="s" font-size="58" font-weight="800" letter-spacing="-2.2" fill="#071015">749</text>
   <text x="768" y="154" class="m" font-size="13.5" font-weight="700" fill="#0d262e">contributions in the last year</text>
 
   <!-- Compact 3-Column Telemetry Readout -->
