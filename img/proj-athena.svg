@@ -30,5 +30,5 @@
   <text x="974" y="78.5" class="m" font-size="12.5" font-weight="600" fill="#a2a9bd" text-anchor="middle">AST · MCP</text>
 
   <rect x="1044" y="56" width="114" height="36" rx="18" fill="url(#ctaBg)" stroke="url(#staticAccent)" stroke-width="1.1"/>
-  <text x="1101" y="78.5" class="m" font-size="13" font-weight="700" fill="#f4f7fc" text-anchor="middle"><tspan fill="#48F7C6">★</tspan> 30  <tspan fill="#48F7C6">↗</tspan></text>
+  <text x="1101" y="78.5" class="m" font-size="13" font-weight="700" fill="#f4f7fc" text-anchor="middle"><tspan fill="#48F7C6">★</tspan> 31  <tspan fill="#48F7C6">↗</tspan></text>
 </svg>
